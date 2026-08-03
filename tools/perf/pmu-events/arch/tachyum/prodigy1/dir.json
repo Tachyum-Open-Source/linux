@@ -1,0 +1,233 @@
+[
+  {
+    "EventCode": "0x0501",
+    "EventName": "dir.mesh.req.getr_s",
+    "BriefDescription": "GETR_S message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETR_S messages (T-MESI protocol) received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0502",
+    "EventName": "dir.mesh.req.getr_l",
+    "BriefDescription": "GETR_L message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETR_L messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0503",
+    "EventName": "dir.mesh.req.getr_s.no_ra",
+    "BriefDescription": "GETR_S (no read ahead) message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of GETR_S messages without read-ahead request received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0509",
+    "EventName": "dir.mesh.req.getw_s",
+    "BriefDescription": "GETW_S message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETW_S messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x050a",
+    "EventName": "dir.mesh.req.getw_l",
+    "BriefDescription": "GETW_L message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETW_L messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0511",
+    "EventName": "dir.mesh.req.geta_s",
+    "BriefDescription": "GETA_S message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETA_S messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0512",
+    "EventName": "dir.mesh.req.geta_l",
+    "BriefDescription": "GETA_L message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all GETA_L messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x0513",
+    "EventName": "dir.mesh.req.evict_s.no_l3",
+    "BriefDescription": "EVICT_S (L3 not eligible) message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of EVICT_S messages received by directory on mesh REQ channel, the requested CL is not L3-eligible"
+  }, {
+    "EventCode": "0x0514",
+    "EventName": "dir.mesh.req.evict_s.l3",
+    "BriefDescription": "EVICT_S (L3 eligible) message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of EVICT_S messages received by directory on mesh REQ channel, the requested CL is L3-eligible"
+  }, {
+    "EventCode": "0x0515",
+    "EventName": "dir.mesh.req.evict_l.no_l3",
+    "BriefDescription": "EVICT_L (L3 not eligible) message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of EVICT_L messages received by directory on mesh REQ channel, the requested CL is not L3-eligible"
+  }, {
+    "EventCode": "0x0516",
+    "EventName": "dir.mesh.req.evict_l.l3",
+    "BriefDescription": "EVICT_L (L3 eligible) message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of EVICT_L messages received by directory on mesh REQ channel, the requested CL is L3-eligible"
+  }, {
+    "EventCode": "0x0519",
+    "EventName": "dir.mesh.req.ucr",
+    "BriefDescription": "UCR message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all UCR messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x051a",
+    "EventName": "dir.mesh.req.ucw",
+    "BriefDescription": "UCW message received (mesh REQ channel)",
+    "PublicDescription": "Counts the number of all UCW messages received by directory on mesh REQ channel"
+  }, {
+    "EventCode": "0x051b",
+    "EventName": "dir.mesh.req.stall",
+    "BriefDescription": "mesh REQ channel stalled by DIR",
+    "PublicDescription": "Counts the number of cycles that mesh traffic on REQ channel is stalled by directory"
+  }, {
+    "EventCode": "0x051c",
+    "EventName": "dir.mesh.rsp1.inv",
+    "BriefDescription": "INV message sent (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of all INV messages sent by directory on mesh RSP1 channel"
+  }, {
+    "EventCode": "0x051d",
+    "EventName": "dir.mesh.rsp1.invo",
+    "BriefDescription": "INVO message sent (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of all INVO messages sent by directory on mesh RSP1 channel"
+  }, {
+    "EventCode": "0x051e",
+    "EventName": "dir.mesh.rsp1.invm",
+    "BriefDescription": "INVM message sent (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of all INVM messages sent by directory on mesh RSP1 channel"
+  }, {
+    "EventCode": "0x051f",
+    "EventName": "dir.mesh.rsp1.l3w.local",
+    "BriefDescription": "L3W message sent to local L3 (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of L3W messages sent by directory on mesh RSP1 channel to local/neighbor L3 nodes"
+  }, {
+    "EventCode": "0x0520",
+    "EventName": "dir.mesh.rsp1.l3w.remote",
+    "BriefDescription": "L3W message sent to remote L3 (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of L3W messages sent by directory on mesh RSP1 channel to remote L3 nodes"
+  }, {
+    "EventCode": "0x0521",
+    "EventName": "dir.mesh.rsp1.fwd",
+    "BriefDescription": "FWD message sent (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of all FWD messages sent by directory on mesh RSP1 channel"
+  }, {
+    "EventCode": "0x0522",
+    "EventName": "dir.mesh.rsp1.fwdi",
+    "BriefDescription": "FWDi message sent (mesh RSP1 channel)",
+    "PublicDescription": "Counts the number of all FWDi messages sent by directory on mesh RSP1 channel"
+  }, {
+    "EventCode": "0x0523",
+    "EventName": "dir.mesh.rsp2.inv_ack",
+    "BriefDescription": "INV-ACK message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all INV-ACK messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0524",
+    "EventName": "dir.mesh.rsp2.invo_ack",
+    "BriefDescription": "INVO-ACK message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all INVO-ACK messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0525",
+    "EventName": "dir.mesh.rsp2.invo_nack",
+    "BriefDescription": "INVO-NACK message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all INVO-NACK messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0526",
+    "EventName": "dir.mesh.rsp2.invm_ack",
+    "BriefDescription": "INVM-ACK message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all INVM-ACK messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0527",
+    "EventName": "dir.mesh.rsp2.l3get",
+    "BriefDescription": "L3GET message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all L3GET messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0528",
+    "EventName": "dir.mesh.rsp2.l3rej",
+    "BriefDescription": "L3REJ message received (mesh RSP2 channel)",
+    "PublicDescription": "Counts the number of all L3REJ messages received by directory on mesh RSP2 channel"
+  }, {
+    "EventCode": "0x0529",
+    "EventName": "dir.mesh.rsp3.fwde",
+    "BriefDescription": "FWDe message sent (mesh RSP3 channel)",
+    "PublicDescription": "Counts the number of all FWDe messages sent by directory on mesh RSP3 channel"
+  }, {
+    "EventCode": "0x052c",
+    "EventName": "dir.mesh.cmd.write",
+    "BriefDescription": "WRITE message sent (mesh CMD channel)",
+    "PublicDescription": "Counts the number of all WRITE messages sent by directory on mesh CMD channel"
+  }, {
+    "EventCode": "0x052d",
+    "EventName": "dir.mesh.cmd.readu",
+    "BriefDescription": "READU message sent (mesh CMD channel)",
+    "PublicDescription": "Counts the number of all READU messages sent by directory on mesh CMD channel"
+  }, {
+    "EventCode": "0x052e",
+    "EventName": "dir.mesh.cmd.writeu",
+    "BriefDescription": "WRITEU message sent (mesh CMD channel)",
+    "PublicDescription": "Counts the number of all WRITEU messages sent by directory on mesh CMD channel"
+  }, {
+    "EventCode": "0x052f",
+    "EventName": "dir.mesh.cmd.nop",
+    "BriefDescription": "NOP message sent (mesh CMD channel)",
+    "PublicDescription": "Counts the number of all NOP messages sent by directory on mesh CMD channel"
+  }, {
+    "EventCode": "0x0530",
+    "EventName": "dir.mesh.data.cl_data",
+    "BriefDescription": "Cached-Line-DATA message sent (mesh DATA channel)",
+    "PublicDescription": "Counts the number of all Cached-Line-DATA messages sent by directory on mesh DATA channel"
+  }, {
+    "EventCode": "0x0531",
+    "EventName": "dir.mesh.data.ucw_data",
+    "BriefDescription": "Uncached-Write-DATA message sent (mesh DATA channel)",
+    "PublicDescription": "Counts the number of all Uncached-Write-DATA messages sent by directory on mesh DATA channel"
+  }, {
+    "EventCode": "0x0532",
+    "EventName": "dir.mesh.data.data_ack",
+    "BriefDescription": "DATA-ACK message received (mesh DATA channel)",
+    "PublicDescription": "Counts the number of all DATA-ACK messages received by directory on mesh DATA channel"
+  }, {
+    "EventCode": "0x0533",
+    "EventName": "dir.mesh.data.data_nak",
+    "BriefDescription": "DATA-NAK message received (mesh DATA channel)",
+    "PublicDescription": "Counts the number of all DATA-NAK messages received by directory on mesh DATA channel"
+  }, {
+    "EventCode": "0x0534",
+    "EventName": "dir.dir_hit",
+    "BriefDescription": "Hit in DIR",
+    "PublicDescription": "Counts the number of primary lookups when the requested cacheline was found in directory"
+  }, {
+    "EventCode": "0x0535",
+    "EventName": "dir.dir_miss",
+    "BriefDescription": "Miss in DIR",
+    "PublicDescription": "Counts the number of primary lookups when the requested cacheline was not found in directory"
+  }, {
+    "EventCode": "0x0554",
+    "EventName": "dir.rsp1_buf.full",
+    "BriefDescription": "RSP1 buffer full",
+    "PublicDescription": "Counts the number of cycles that RSP1 buffer (holding messages to be sent on mesh RSP1 channel) is full"
+  }, {
+    "EventCode": "0x0555",
+    "EventName": "dir.rsp1_buf.half_full",
+    "BriefDescription": "RSP1 buffer half-full",
+    "PublicDescription": "Counts the number of cycles that RSP1 buffer (holding messages to be sent on mesh RSP1 channel) is at least half full"
+  }, {
+    "EventCode": "0x0556",
+    "EventName": "dir.rsp3_buf.full",
+    "BriefDescription": "RSP3 buffer full",
+    "PublicDescription": "Counts the number of cycles that RSP3 buffer (holding messages to be sent on mesh RSP3 channel) is full"
+  }, {
+    "EventCode": "0x0557",
+    "EventName": "dir.rsp3_buf.half_full",
+    "BriefDescription": "RSP3 buffer half-full",
+    "PublicDescription": "Counts the number of cycles that RSP3 buffer (holding messages to be sent on mesh RSP3 channel) is at least half full"
+  }, {
+    "EventCode": "0x0558",
+    "EventName": "dir.cmd_buf.full",
+    "BriefDescription": "CMD buffer full",
+    "PublicDescription": "Counts the number of cycles that CMD buffer (holding messages to be sent on mesh CMD channel) is full"
+  }, {
+    "EventCode": "0x0559",
+    "EventName": "dir.cmd_buf.half_full",
+    "BriefDescription": "CMD buffer half-full",
+    "PublicDescription": "Counts the number of cycles that CMD buffer (holding messages to be sent on mesh CMD channel) is at least half full"
+  }, {
+    "EventCode": "0x055a",
+    "EventName": "dir.mesh.ecc_error",
+    "BriefDescription": "mesh message ECC error",
+    "PublicDescription": "Counts the number of correctable errors detected on incoming mesh messages"
+  }, {
+    "EventCode": "0x055b",
+    "EventName": "dir.ram.ecc_error",
+    "BriefDescription": "RAM entry ECC error",
+    "PublicDescription": "Counts the number of correctable errors detected on directory RAM entries"
+  }
+]

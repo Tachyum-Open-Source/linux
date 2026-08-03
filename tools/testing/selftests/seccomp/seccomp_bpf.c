@@ -128,6 +128,8 @@ struct seccomp_data {
 #  define __NR_seccomp 277
 # elif defined(__riscv)
 #  define __NR_seccomp 277
+# elif defined(__tachyum__)
+#  define __NR_seccomp 277
 # elif defined(__csky__)
 #  define __NR_seccomp 277
 # elif defined(__loongarch__)
@@ -1767,6 +1769,10 @@ TEST_F(TRACE_poke, getpid_runs_normally)
 # define ARCH_REGS		struct user_regs_struct
 # define SYSCALL_NUM(_regs)	(_regs).a7
 # define SYSCALL_RET(_regs)	(_regs).a0
+#elif defined(__tachyum__)
+# define ARCH_REGS		struct user_pt_regs
+# define SYSCALL_NUM(_regs)	(_regs).regs[31]	/* a7 */
+# define SYSCALL_RET(_regs)	(_regs).regs[24]	/* a0 */
 #elif defined(__csky__)
 # define ARCH_REGS		struct pt_regs
 #  if defined(__CSKYABIV2__)

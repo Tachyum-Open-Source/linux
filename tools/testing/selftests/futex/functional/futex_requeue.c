@@ -11,8 +11,15 @@
 #include "futextest.h"
 
 #define TEST_NAME "futex-requeue"
+#ifdef __tachyum__
+// FPGA is slow, so it needs more time. Otherwise, the test is failing
+// TODO: remove before upstream
+#define timeout_ns  300000000
+#define WAKE_WAIT_US 100000
+#else
 #define timeout_ns  30000000
 #define WAKE_WAIT_US 10000
+#endif
 
 volatile futex_t *f1;
 

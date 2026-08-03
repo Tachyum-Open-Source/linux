@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+obj-y += kernel/ mm/ net/
+obj-$(CONFIG_BUILTIN_DTB) 	+= boot/dts/
+obj-$(CONFIG_KVM) 		+= kvm/
+obj-$(CONFIG_XEN)		+= xen/
+obj-$(CONFIG_PERF_EVENTS)	+= events/
+obj-$(CONFIG_CRYPTO)		+= crypto/
+
+# for cleaning
+subdir- += boot

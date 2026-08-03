@@ -1,0 +1,42 @@
+/*
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ *
+ * Copyright (C) 2021 Tachyum, Inc.
+ *
+ * Common Tachyum include file
+ */
+
+#define JOIN(a, b) JOINX(a, b)
+#define JOINX(a, b) a##b
+#define U32LO(x) ((x) & 0xFFFFFFFF)
+#define U32HI(x) (((x) >> 32) & 0xFFFFFFFF)
+
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	compatible = "prodigy-virt";
+	model = "prodigy-virt,qemu";
+
+	chosen {
+		bootargs = "earlycon=tachyum_tile,115200n8 console=ttyTILE0";
+		stdout-path = "/tile-uart@2";
+	};
+
+	tile-uart@2 {
+		compatible = "tachyum,tile-uart";
+		reg = <0x00 0x30000 0x00 0x100>;
+	};
+
+	/*
+	 * The timer is driven entirely through CSRs - it has no MMIO window and
+	 * drivers/clocksource/timer-tachyum.c never looks at "reg". So it gets
+	 * no unit address and no "reg", and it sits at the root rather than
+	 * under an addressable bus, whose children are required to carry a
+	 * "reg" matching their unit address. TIMER_OF_DECLARE() locates the
+	 * node by compatible, wherever in the tree it happens to sit.
+	 */
+	timer {
+		compatible = "tachyum,timer";
+		status = "okay";
+	};
+};

@@ -178,6 +178,12 @@ struct kvm_xen_exit {
 #define KVM_EXIT_NOTIFY           37
 #define KVM_EXIT_LOONGARCH_IOCSR  38
 #define KVM_EXIT_MEMORY_FAULT     39
+/*
+ * Tachyum-private exit reason. Placed high, clear of the upstream
+ * KVM_EXIT_* sequence, to avoid colliding with future upstream additions
+ * (e.g. KVM_EXIT_TDX == 40) on rebase, until an official number is assigned.
+ */
+#define KVM_EXIT_TACHYUM_CSR      1000
 
 /* For KVM_EXIT_INTERNAL_ERROR */
 /* Emulate instruction failed. */
@@ -434,6 +440,14 @@ struct kvm_run {
 			unsigned long write_mask;
 			unsigned long ret_value;
 		} riscv_csr;
+		/* KVM_EXIT_TACHYUM_CSR */
+#define KVM_TACHYUM_MFS	(1)
+#define KVM_TACHYUM_MTS	(2)
+		struct {
+			__u64 val;
+			__u32 op;
+			__u32 spr;
+		} tachyum_mxs;
 		/* KVM_EXIT_NOTIFY */
 		struct {
 #define KVM_NOTIFY_CONTEXT_INVALID	(1 << 0)

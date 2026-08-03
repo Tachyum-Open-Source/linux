@@ -1,0 +1,228 @@
+[
+  {
+    "EventCode": "0x0102",
+    "EventName": "tlb.lookup_completed",
+    "BriefDescription": "Address translations completed",
+    "PublicDescription": "Counts completed address translation requests by main TLB. Includes both TLB hits and page walks after TLB misses."
+  }, {
+    "EventCode": "0x0103",
+    "EventName": "tlb.hit",
+    "BriefDescription": "TLB hit",
+    "PublicDescription": "Counts address translation hits in main TLB, with correct attributes. (If a store request finds a TLB entry RO, then it is a miss.)"
+  }, {
+    "EventCode": "0x0104",
+    "EventName": "tlb.miss",
+    "BriefDescription": "TLB miss",
+    "PublicDescription": "Counts main TLB misses; virtual address for process ID not found in TLB, or found but with incorrect attributes. (If a store request finds a TLB entry RO, then it is a miss.) Includes speculative memory accesses."
+  }, {
+    "EventCode": "0x0105",
+    "EventName": "tlb.lookups_aborted",
+    "BriefDescription": "TLB aborts by requestor",
+    "PublicDescription": "Counts main TLB address translation requests aborted by requestor before completion."
+  }, {
+    "EventCode": "0x0106",
+    "EventName": "tlb.pagewalk_exception",
+    "BriefDescription": "Page walk fault condition",
+    "PublicDescription": "Counts completed page walks that resulted in a fault condition detected."
+  }, {
+    "EventCode": "0x0108",
+    "EventName": "tlb.pagewalk_completed",
+    "BriefDescription": "Page walk complete",
+    "PublicDescription": "Counts page walks completed by main TLB. (Initiated by TLB miss.)"
+  }, {
+    "EventCode": "0x0109",
+    "EventName": "tlb.pagewalk.l2_read_request",
+    "BriefDescription": "Memory read request",
+    "PublicDescription": "Counts memory reads requested by main TLB to perform page walks. (Several memory accesses could occur per page walk.)"
+  }, {
+    "EventCode": "0x010b",
+    "EventName": "tlb.pagewalkers_active",
+    "BriefDescription": "Page walks active",
+    "PublicDescription": "Counts number of page walkers per cycle busy with active walk in progress (0-4 per cycle)."
+  }, {
+    "EventCode": "0x010c",
+    "EventName": "tlb.pagewalks_queued",
+    "BriefDescription": "Page walks queued",
+    "PublicDescription": "Counts number of address translation requests per cycle in queue for a page walker, after main TLB miss (0-6 per cycle)."
+  }, {
+    "EventCode": "0x010d",
+    "EventName": "tlb.pagewalks_inflight",
+    "BriefDescription": "Page walks in flight",
+    "PublicDescription": "Counts number of address translation requests per cycle in queue for a page walker or actively walking, after main TLB miss (0-6 per cycle)."
+  }, {
+    "EventCode": "0x0111",
+    "EventName": "tlb.miss_read_only",
+    "BriefDescription": "TLB miss / attributes",
+    "PublicDescription": "Counts address translation requests that each matched in main TLB, but page walk was forced because cached entry was read-only, and request wanted to set 'Modified' flag."
+  }, {
+    "EventCode": "0x0112",
+    "EventName": "tlb.miss.L2_hit",
+    "BriefDescription": "TLB Level 2 node hit",
+    "PublicDescription": "Counts completed page walks after miss in main TLB, but page table node translation found in TLB at level 2. Page walk was 1 level."
+  }, {
+    "EventCode": "0x0113",
+    "EventName": "tlb.miss.L3_hit",
+    "BriefDescription": "TLB Level 3 node hit",
+    "PublicDescription": "Counts completed page walks after miss in main TLB, but page table node translation found in TLB at level 3. Page walk was 2 levels."
+  }, {
+    "EventCode": "0x0114",
+    "EventName": "tlb.miss.L4_hit",
+    "BriefDescription": "TLB Level 4 node hit",
+    "PublicDescription": "Counts completed page walks after miss in main TLB, but page table node translation found in TLB at level 4. Page walk was 3 levels."
+  }, {
+    "EventCode": "0x0115",
+    "EventName": "tlb.miss.L5_hit",
+    "BriefDescription": "TLB Level 5 node hit",
+    "PublicDescription": "Counts completed page walks after miss in main TLB, but page table node translation found in TLB at level 5. Page walk was 4 levels."
+  }, {
+    "EventCode": "0x0116",
+    "EventName": "tlb.hit.base_page",
+    "BriefDescription": "TLB base page hit",
+    "PublicDescription": "Counts address translation hits in main TLB; base page size (4K or 64K)."
+  }, {
+    "EventCode": "0x0117",
+    "EventName": "tlb.hit.L1_cluster",
+    "BriefDescription": "Level-1 page cluster hit",
+    "PublicDescription": "Counts address translation hits in main TLB for clusters of level-1 base pages, 2MB or 32MB (base page size is 64K)."
+  }, {
+    "EventCode": "0x0118",
+    "EventName": "tlb.hit.L2_leaf",
+    "BriefDescription": "Level-2 leaf page hit",
+    "PublicDescription": "Counts address translation hits in main TLB for level-2 leaf page, 2MB (4K mode) or 512MB (64K mode)."
+  }, {
+    "EventCode": "0x0119",
+    "EventName": "tlb.hit.L3_leaf",
+    "BriefDescription": "Level-3 leaf page hit",
+    "PublicDescription": "Counts address translation hits in main TLB for level-3 leaf page, 1GB (base page size is 4K)."
+  }, {
+    "EventCode": "0x011c",
+    "EventName": "tlb.dtlb.lookup_completed",
+    "BriefDescription": "dTLB address translations complete",
+    "PublicDescription": "Counts completed address translations by main TLB for dTLB request (TLB hits or page walks after TLB misses)."
+  }, {
+    "EventCode": "0x011f",
+    "EventName": "tlb.itlb.lookup_completed",
+    "BriefDescription": "iTLB address translations complete",
+    "PublicDescription": "Counts completed address translations by main TLB for iTLB requests (TLB hits or page walks after TLB misses)."
+  }, {
+    "EventCode": "0x0130",
+    "EventName": "tlb.dtlb.pagewalks_active",
+    "BriefDescription": "dTLB page walks active",
+    "PublicDescription": "Counts number of page walkers per cycle active with dTLB translation requests (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0131",
+    "EventName": "tlb.dtlb.load_pagewalks_active",
+    "BriefDescription": "dTLB load page walks active",
+    "PublicDescription": "Counts number of page walkers per cycle active with dTLB load translation requests (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0132",
+    "EventName": "tlb.dtlb.store_pagewalks_active",
+    "BriefDescription": "dTLB store page walks active",
+    "PublicDescription": "Counts number of page walkers per cycle active with dTLB store translation requests (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0133",
+    "EventName": "tlb.itlb.pagewalks_active",
+    "BriefDescription": "iTLB page walks active",
+    "PublicDescription": "Counts number of page walkers per cycle active with iTLB translation requests (0-2 per cycle)."
+  }, {
+    "EventCode": "0x0134",
+    "EventName": "tlb.dtlb.pagewalks_queued",
+    "BriefDescription": "dTLB page walks queued",
+    "PublicDescription": "Counts number of dTLB translation requests per cycle in queue for page walkers (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0135",
+    "EventName": "tlb.dtlb.load_pagewalks_queued",
+    "BriefDescription": "dTLB load page walks queued",
+    "PublicDescription": "Counts number of dTLB load translation requests per cycle in queue for page walkers (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0136",
+    "EventName": "tlb.dtlb.store_pagewalks_queued",
+    "BriefDescription": "dTLB store page walks queued",
+    "PublicDescription": "Counts number of dTLB store translation requests per cycle in queue for page walkers (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0137",
+    "EventName": "tlb.itlb.pagewalks_queued",
+    "BriefDescription": "iTLB page walks queued",
+    "PublicDescription": "Counts number of iTLB translation requests per cycle in queue for page walkers (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0138",
+    "EventName": "tlb.dtlb.pagewalks_inflight",
+    "BriefDescription": "dTLB page walks in flight",
+    "PublicDescription": "Counts number of dTLB translation requests per cycle either in queue for page walkers or actively walking (0-4 per cycle)."
+  }, {
+    "EventCode": "0x0139",
+    "EventName": "tlb.dtlb.load_pagewalks_inflight",
+    "BriefDescription": "dTLB load page walks in flight",
+    "PublicDescription": "Counts number of dTLB load translation requests per cycle either in queue for page walkers or actively walking (0-4 per cycle)."
+  }, {
+    "EventCode": "0x013a",
+    "EventName": "tlb.dtlb.store_pagewalks_inflight",
+    "BriefDescription": "dTLB store page walks in flight",
+    "PublicDescription": "Counts number of dTLB store translation requests per cycle either in queue for page walkers or actively walking (0-4 per cycle)."
+  }, {
+    "EventCode": "0x013b",
+    "EventName": "tlb.itlb.pagewalks_inflight",
+    "BriefDescription": "iTLB page walks in flight",
+    "PublicDescription": "Counts number of iTLB translation requests per cycle either in queue for page walkers or actively walking (0-2 per cycle)."
+  }, {
+    "EventCode": "0x013c",
+    "EventName": "tlb.dtlb.pagewalk_completed",
+    "BriefDescription": "dTLB page walk completed",
+    "PublicDescription": "Counts page walks successfully completed for dTLB request, after main TLB miss."
+  }, {
+    "EventCode": "0x013f",
+    "EventName": "tlb.itlb.pagewalk_completed",
+    "BriefDescription": "iTLB page walk completed",
+    "PublicDescription": "Counts page walks successfully completed for iTLB request, after main TLB miss."
+  }, {
+    "EventCode": "0x0180",
+    "EventName": "tlb.purge.kernel_page_global",
+    "BriefDescription": "Global purge kernel page",
+    "PublicDescription": "Counts external global purges received by main TLB for kernel space; single page."
+  }, {
+    "EventCode": "0x0181",
+    "EventName": "tlb.purge.kernel_group_global",
+    "BriefDescription": "Global purge kernel group",
+    "PublicDescription": "Counts external global purges received by main TLB for kernel space; group of entries defined by purge instruction."
+  }, {
+    "EventCode": "0x0182",
+    "EventName": "tlb.purge.kernel_all_global",
+    "BriefDescription": "Global purge kernel all",
+    "PublicDescription": "Counts external global purges received by main TLB for entire kernel space."
+  }, {
+    "EventCode": "0x0183",
+    "EventName": "tlb.purge.user_page_global",
+    "BriefDescription": "Global purge user page",
+    "PublicDescription": "Counts external global purges received by main TLB for user process; single page."
+  }, {
+    "EventCode": "0x0184",
+    "EventName": "tlb.purge.user_group_global",
+    "BriefDescription": "Global purge user group",
+    "PublicDescription": "Counts external global purges received by main TLB for user process; group of entries defined by purge instruction."
+  }, {
+    "EventCode": "0x0185",
+    "EventName": "tlb.purge.user_all_global",
+    "BriefDescription": "Global purge user all",
+    "PublicDescription": "Counts external global purges received by main TLB for entire user process."
+  }, {
+    "EventCode": "0x0186",
+    "EventName": "tlb.purge.hpvsr_page_global",
+    "BriefDescription": "Global purge hypervisor page",
+    "PublicDescription": "Counts external global purges received by main TLB for hypervisor space; single page."
+  }, {
+    "EventCode": "0x0187",
+    "EventName": "tlb.purge.hpvsr_group_global",
+    "BriefDescription": "Global purge hypervisor group",
+    "PublicDescription": "Counts external global purges received by main TLB for hypervisor space; group of entries defined by purge instruction."
+  }, {
+    "EventCode": "0x0188",
+    "EventName": "tlb.purge.hpvsr_all_global",
+    "BriefDescription": "Global purge hypervisor all",
+    "PublicDescription": "Counts external global purges received by main TLB for entire hypervisor space."
+  }, {
+    "EventCode": "0x0189",
+    "EventName": "tlb.purge.entire_tlb_global",
+    "BriefDescription": "Global purge entire TLB",
+    "PublicDescription": "Counts external global purges received by main TLB for all address translations."
+  }
+]

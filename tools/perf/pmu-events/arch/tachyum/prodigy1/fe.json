@@ -1,0 +1,323 @@
+[
+  {
+    "EventCode": "0x0001",
+    "EventName": "fe.icache.accesses",
+    "BriefDescription": "completed fetches from I-cache",
+    "PublicDescription": "Counts the number of completed fetches (hits and misses) from the Instruction Cache"
+  }, {
+    "EventCode": "0x0002",
+    "EventName": "fe.icache.miss",
+    "BriefDescription": "completed fetches which missed in the I-cache",
+    "PublicDescription": "Counts the number of completed fetches which missed in the instruction Cache"
+  }, {
+    "EventCode": "0x0003",
+    "EventName": "fe.icache.hit",
+    "BriefDescription": "number of hits in I-cache",
+    "PublicDescription": "Counts the number of completed fetches which hit in the instruction Cache"
+  }, {
+    "EventCode": "0x0004",
+    "EventName": "fe.nip.mispr",
+    "BriefDescription": "Number of NIP mispredictions",
+    "PublicDescription": "Counts the number of mispredictions by the NIP (Next Instruction Predictor)"
+  }, {
+    "EventCode": "0x0005",
+    "EventName": "fe.itlb.tlb.request",
+    "BriefDescription": "Number of TLB Requests by FE",
+    "PublicDescription": "Counts the number of main TLB translation requests issued by the FE"
+  }, {
+    "EventCode": "0x0006",
+    "EventName": "fe.stall",
+    "BriefDescription": "number of cycles FE was back-pressured by BE and didn't attempt to fetch instructions",
+    "PublicDescription": "Counts the number of cycles that the FE was back-pressured by the BE (Back-End) and didn't attempt to fetch instructions"
+  }, {
+    "EventCode": "0x0007",
+    "EventName": "fe.itlb.accesses",
+    "BriefDescription": "iTLB Accesses",
+    "PublicDescription": "Counts the number of translation requests to the iTLB"
+  }, {
+    "EventCode": "0x0008",
+    "EventName": "fe.itlb.hit",
+    "BriefDescription": "Hit in either C1 or C2 of iTLB",
+    "PublicDescription": "Counts the number of translation requests to the iTLB which were hit at any page granularity"
+  }, {
+    "EventCode": "0x0009",
+    "EventName": "fe.itlb.c1_hit",
+    "BriefDescription": "Hit in C1 of iTLB",
+    "PublicDescription": "Counts the number of translation requests to the iTLB which were hit in Cache 1 of the iTLB"
+  }, {
+    "EventCode": "0x000a",
+    "EventName": "fe.itlb.c1_miss.c2_hit",
+    "BriefDescription": "number of iTLB Cache 1 misses that hit iTLB Cache 2",
+    "PublicDescription": "Counts the number of translation requests that hit in Caqche 2 of the iTLB (after missing in Cache 1 of the iTLB)"
+  }, {
+    "EventCode": "0x000b",
+    "EventName": "fe.itlb.tlb_complete",
+    "BriefDescription": "TLB Requests from iTLB that were completed",
+    "PublicDescription": "Counts the number of translation requests from the FE (iTLB) to the main TLB that were completed.  This counter is equal to the sum of fe.itlb.tlb_hit and fe.itlb.tlb_miss.  This counter is also equal to fe.itlb.accesses minus fe.itlb.tlb_abort."
+  }, {
+    "EventCode": "0x000c",
+    "EventName": "fe.itlb.tlb_abort",
+    "BriefDescription": "TLB Requests from iTLB that were Aborted by FE",
+    "PublicDescription": "Counts the number of translation requests from the FE (iTLB) to the main TLB that were aborted by the FE before being completed.  TLB Requests will be aborted due to a flush of the fetch pipeline."
+  }, {
+    "EventCode": "0x000d",
+    "EventName": "fe.itlb.tlb_hit",
+    "BriefDescription": "Miss in iTLB, Hit in TLB",
+    "PublicDescription": "Counts the number of translation requests that missed in the iTLB but hit in the main TLB"
+  }, {
+    "EventCode": "0x000e",
+    "EventName": "fe.itlb.tlb_miss",
+    "BriefDescription": "Miss in iTLB, Miss in TLB",
+    "PublicDescription": "Counts the number of translation requests that missed in the iTLB and also missed in the main TLB"
+  }, {
+    "EventCode": "0x000f",
+    "EventName": "fe.itlb.tlb_cycles",
+    "BriefDescription": "Cycles iTLB waited for TLB response",
+    "PublicDescription": "Counts the number of cycles that the FE (iTLB) waited for a response from the main TLB for a translation request"
+  }, {
+    "EventCode": "0x001e",
+    "EventName": "fe.icache.l2_requests",
+    "BriefDescription": "Number of Code Requests (Demand and Prefetch) issued to L2 Cache",
+    "PublicDescription": "Counts the number of code fetches (Demand and Prefetch) issued by the FE to the L2 Cache"
+  }, {
+    "EventCode": "0x001f",
+    "EventName": "fe.icache.l2_demand",
+    "BriefDescription": "Number of Demand Requests Issued by FE to L2 Cache",
+    "PublicDescription": "Counts the number of Demand Requests Issued by the FE to L2 Cache"
+  }, {
+    "EventCode": "0x0020",
+    "EventName": "fe.icache.l2_prefetch",
+    "BriefDescription": "Number of Prefetch Requests Issued by FE to L2 Cache",
+    "PublicDescription": "Counts the number of prefetch requests Issued by the FE to L2 Cache"
+  }, {
+    "EventCode": "0x0021",
+    "EventName": "fe.icache.miss_bubbles",
+    "BriefDescription": "Cycles Where Fetching is stalled due to instruction cache miss (excludes waiting for iTLB)",
+    "PublicDescription": "Counts the number of cycles that fetching is stalled due to instruction cache miss (excludes cycles waiting for iTLB)"
+  }, {
+    "EventCode": "0x0022",
+    "EventName": "fe.itlb.miss_bubbles",
+    "BriefDescription": "Cycles where a code fetch is stalled due to a miss in Cache 1 of the iTLB (does not include icache fetch cycles)",
+    "PublicDescription": "Counts the number of cycles that fetching is stalled due to a miss in Cache 1 of the iTLB. (excludes cycles waiting for icache)"
+  }, {
+    "EventCode": "0x0023",
+    "EventName": "fe.icache.prefetch.completed",
+    "BriefDescription": "Instruction Prefetch Requests Completed (Data Hit in L2)",
+    "PublicDescription": "Counts the number of instruction prefetch requests completed (Hit in the L2 Cache).   An instruction prefetch will not complete if the line missed in the L2 Cache."
+  }, {
+    "EventCode": "0x0024",
+    "EventName": "fe.icache.prefetch.not_completed",
+    "BriefDescription": "Instruction Prefetch Requests not Completed (Data Miss in L2)",
+    "PublicDescription": "Counts the number of instruction prefetch requests issued to the L2 Cache which not completed.  An instruction prefetch will not complete if the line missed in the L2 Cache."
+  }, {
+    "EventCode": "0x0025",
+    "EventName": "fe.icache.prefetch.hit",
+    "BriefDescription": "Instruction Prefetches Which Were Used to Satisfy a Demand Request",
+    "PublicDescription": "Counts the number of demand requests that were satisfied by data from the instruction prefetch cache or from a prefetch which was in progress at the time of the demand request.  If a prefetch satisfied a demand request, the entry is moved to the icache."
+  }, {
+    "EventCode": "0x0026",
+    "EventName": "fe.icache.prefetch.miss",
+    "BriefDescription": "Instruction Prefetches Which Were Not Used to Satisfy a Demand Request",
+    "PublicDescription": "Counts the number of entries in the instruction prefetch cache which were not used to satisfy a demand request (i.e. entries evicted from the prefetch cache before satisfying a demand request)"
+  }, {
+    "EventCode": "0x0027",
+    "EventName": "fe.icache.prefetch.inflight",
+    "BriefDescription": "Demand Request Satisfied by Instruction Prefetch in Flight (Demand Request made before Prefetch Data Returned by L2)",
+    "PublicDescription": "Counts the number of demand requests satisfied by an instruction prefetch which was in progress at the time of the demand request."
+  }, {
+    "EventCode": "0x0028",
+    "EventName": "fe.icache_fill_local_l2",
+    "BriefDescription": "Instruction Cache Lines fulfilled from local L2 cache",
+    "PublicDescription": "Counts the number of Instruction Cache Lines fulfilled from the local CPU's L2 cache (includes lines prefetched)"
+  }, {
+    "EventCode": "0x0029",
+    "EventName": "fe.icache_fill_other_core_l2",
+    "BriefDescription": "Instruction Cache Lines fulfilled from other core's L2 Cache",
+    "PublicDescription": "Counts the number of Instruction Cache Lines fulfilled from another core's L2 Cache which can be in the same socket or another socket.  This counter includes cache lines from another core's L2 cache configfured as part of the L3 cache."
+  }, {
+    "EventCode": "0x002a",
+    "EventName": "fe.icache_fill_rab",
+    "BriefDescription": "Instruction Cache Lines fulfilled from RAB",
+    "PublicDescription": "Counts the number of Instruction Cache Lines fulfilled from the RAB (Read Ahead Buffer)"
+  }, {
+    "EventCode": "0x002b",
+    "EventName": "fe.icache_fill_l3",
+    "BriefDescription": "Instruction Cache Lines fulfilled from L3 Cache",
+    "PublicDescription": "Counts the number of Instruction Cache Lines fulfilled from another core's L2 Cache which is configured as part of the L3 cache.  The core supplying the cache line can be in the same socket or another socket."
+  }, {
+    "EventCode": "0x002c",
+    "EventName": "fe.icache_fill_sys",
+    "BriefDescription": "Instruction Cache Lines fulfilled from system memory",
+    "PublicDescription": "Counts the number of Instruction Cache Lines fulfilled from system memory"
+  }, {
+    "EventCode": "0x002d",
+    "EventName": "fe.icache.bank_conflict",
+    "BriefDescription": "Cycles where a bank conflict occurred in iCache.",
+    "PublicDescription": "Counts the number of cycles where a bank conflict occurred in the iCache resulting in a replay of the fetch. A bank conflict causes a 1-cycle penalty."
+  }, {
+    "EventCode": "0x003c",
+    "EventName": "fe.itlb_misses.walk_completed",
+    "BriefDescription": "Code miss in all TLB levels caused a page walk that completed. (All page sizes)",
+    "PublicDescription": "Counts the number of completed FE to TLB translation requests that missed in all TLB levels resulting in a page table walk. (All page sizes)"
+  }, {
+    "EventCode": "0x003d",
+    "EventName": "fe.itlb_misses.walk_completed_base",
+    "BriefDescription": "Code miss in all TLB levels causes a page walk that completes. (Base Page Size)",
+    "PublicDescription": "Counts the number of completed FE to TLB translation requests that missed in all TLB levels resulting in a page table walk. (Base Page Size)"
+  }, {
+    "EventCode": "0x003e",
+    "EventName": "fe.itlb_misses.walk_completed_2M_32M",
+    "BriefDescription": "Code miss in all TLB levels causes a page walk that completes. (2M/32M)",
+    "PublicDescription": "Counts the number of completed FE to TLB translation requests that missed in all TLB levels resulting in a page table walk. (2M/32M page size)"
+  }, {
+    "EventCode": "0x003f",
+    "EventName": "fe.itlb_misses.walk_completed_512M_1G",
+    "BriefDescription": "Code miss in all TLB levels causes a page walk that completes. (512M/1G Page Size)",
+    "PublicDescription": "Counts the number of completed FE to TLB translation requests that missed in all TLB levels resulting in a page table walk. (512M/1G Page Size)"
+  }, {
+    "EventCode": "0x0040",
+    "EventName": "fe.itlb.fill_dual_4k",
+    "BriefDescription": "Dual 4K entry added to Cache 1 of the iTLB",
+    "PublicDescription": "Counts the number of dual 4K entries added to Cache 1 of the iTLB. A dual 4K entry tracks 2 contiguous 4K pages for which the addresses are aligned to an 8K boundary.  Note that this counter only applies when the base page size is 4K."
+  }, {
+    "EventCode": "0x0041",
+    "EventName": "fe.itlb.fill_single_4k",
+    "BriefDescription": "Single 4K entry added to Cache 1 of the iTLB",
+    "PublicDescription": "Counts the number of single 4K entries added to Cache 1 of the iTLB. A single 4K entry tracks a single 4K page as opposed to a dual 4K entry.  Note that this counter only applies when the base page size is 4K."
+  }, {
+    "EventCode": "0x0042",
+    "EventName": "fe.itlb.converted_4k",
+    "BriefDescription": "Single 4K entry converted to dual 4K entry",
+    "PublicDescription": "Counts the number of single 4K entries converted to dual 4K entries in Cache 1 of the iTLB.  Note that this counter only applies when the base page size is 4K."
+  }, {
+    "EventCode": "0x0043",
+    "EventName": "fe.itlb.c1_single_4k_hit",
+    "BriefDescription": "Hit in iTLB Cache 1 single 4K entry",
+    "PublicDescription": "Counts the number of hits in the Cache 1 iTLB that were a single 4K entry.  Note that this counter only applies when the base page size is 4K."
+  }, {
+    "EventCode": "0x0044",
+    "EventName": "fe.itlb.c1_dual_4k_hit",
+    "BriefDescription": "Hit in iTLB Cache 1 dual 4K entry",
+    "PublicDescription": "Counts the number of hits in the Cache 1 iTLB that were a dual 4K entry.  Note that this counter only applies when the base page size is 4K."
+  }, {
+    "EventCode": "0x0045",
+    "EventName": "fe.itlb.hit_base_page",
+    "BriefDescription": "Hit in iTLB (original page size was 4K/64K)",
+    "PublicDescription": "Counts the number of hits in the iTLB where the original page size was the base page size (4K/64K)."
+  }, {
+    "EventCode": "0x0046",
+    "EventName": "fe.itlb.hit_2M_32M_page",
+    "BriefDescription": "Hit in iTLB (original page size was 2M/32M)",
+    "PublicDescription": "Counts the number of hits in the iTLB where the original page size was 2M or 32M."
+  }, {
+    "EventCode": "0x0047",
+    "EventName": "fe.itlb.hit_512M_1G_page",
+    "BriefDescription": "Hit in iTLB (original page size was 512M/1G)",
+    "PublicDescription": "Counts the number of hits in the iTLB where the original page size was 512M or 1G."
+  }, {
+    "EventCode": "0x0050",
+    "EventName": "fe.retired.itlb_miss",
+    "BriefDescription": "Retired Instructions with iTLB Miss",
+    "PublicDescription": "Counts the number of retired instructions where the instruction fetch experienced a miss in the iTLB"
+  }, {
+    "EventCode": "0x0051",
+    "EventName": "fe.retired.tlb_miss",
+    "BriefDescription": "Retired Instructions with TLB Miss",
+    "PublicDescription": "Counts the number of retired instructions where the instruction fetch experienced a Miss in the TLB"
+  }, {
+    "EventCode": "0x0052",
+    "EventName": "fe.retired.icache_miss",
+    "BriefDescription": "Retired Instructions with iCache Miss",
+    "PublicDescription": "Counts the number of retired instructions where the instruction fetch experienced a Miss in the iCache"
+  }, {
+    "EventCode": "0x0053",
+    "EventName": "fe.retired.l2_miss",
+    "BriefDescription": "Retired Instructions with L2 Miss",
+    "PublicDescription": "Counts the number of retired instructions where the instruction fetch experienced a Miss in the L2 Cache"
+  }, {
+    "EventCode": "0x0054",
+    "EventName": "fe.retired.l3_miss",
+    "BriefDescription": "Retired Instructions with L3 Miss",
+    "PublicDescription": "Counts the number of retired instructions where the instruction fetch experienced a Miss in the L3 Cache"
+  }, {
+    "EventCode": "0x0064",
+    "EventName": "fe.retired.latGE1",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 1+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 1 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x0065",
+    "EventName": "fe.retired.latGE2",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 2+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 2 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x0066",
+    "EventName": "fe.retired.latGE4",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 4+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 4 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x0067",
+    "EventName": "fe.retired.latGE8",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 8+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 8 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x0068",
+    "EventName": "fe.retired.latGE16",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 16+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 16 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x0069",
+    "EventName": "fe.retired.latGE32",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 32+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 32 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x006a",
+    "EventName": "fe.retired.latGE64",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 64+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 64 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x006b",
+    "EventName": "fe.retired.latGE128",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 128+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 128 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x006c",
+    "EventName": "fe.retired.latGE256",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 256+ cycles",
+    "PublicDescription": "Counts the number of retired instructions which were supplied to the scheduler after there was a gap of 256 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x006d",
+    "EventName": "fe.retired.latGE512",
+    "BriefDescription": "Retired instructions supplied to scheduler with gap of 512+ cycles",
+    "PublicDescription": "Counts the number of Retired instructions which were supplied to the scheduler after there was a gap of 512 or more cycles where the FE did not deliver an instruction and the Scheduler was not stalling the FE."
+  }, {
+    "EventCode": "0x006e",
+    "EventName": "fe.scheduler_bubbles",
+    "BriefDescription": "Cycles Where FE did not Supply FG to Scheduler and Scheduler is not Stalling FE",
+    "PublicDescription": "Counts the number of cycles where the FE did not supply instructions to the Scheduler and the Scheduler is not stalling the FE"
+  }, {
+    "EventCode": "0x006f",
+    "EventName": "fe.ipu_fetch_tagged",
+    "BriefDescription": "Fetches tagged by IPU",
+    "PublicDescription": "Counts the number of fetches tagged by the IPU.  This counter is a sum of fe.ipu_fetch_sampled, fe.ipu_fetch_filtered, and fe.ipu_fetch_discarded."
+  }, {
+    "EventCode": "0x0070",
+    "EventName": "fe.ipu_fetch_sampled",
+    "BriefDescription": "IPU Tagged Fetches that result in valid sample and an IPU interrupt",
+    "PublicDescription": "Counts the number of IPU tagged fetches that resulted in valid samples and an IPU interrupt"
+  }, {
+    "EventCode": "0x0071",
+    "EventName": "fe.ipu_fetch_filtered",
+    "BriefDescription": "Tagged Fetches Discarded by IPU due to filtering",
+    "PublicDescription": "Counts the number of tagged fetches discarded by the IPU due to filtering"
+  }, {
+    "EventCode": "0x0072",
+    "EventName": "fe.ipu_fetch_discarded",
+    "BriefDescription": "IPU Tagged Fetches discarded after being tagged other than filtering (aborted samples)",
+    "PublicDescription": "Counts the number of IPU tagged fetches discarded not due to filtering.  This is a count of samples discarded due to a flush of the fetch pipeline."
+  }, {
+    "EventCode": "0x0073",
+    "EventName": "fe.scheduler.optimal",
+    "BriefDescription": "Cycles Where FE delivered optimal number of instructions to Scheduler",
+    "PublicDescription": "Counts the number of cycles where the FE delivered the optimal number of instructions to the Scheduler. Cycles where the Scheduler is stalling the FE are not counted."
+  }
+]

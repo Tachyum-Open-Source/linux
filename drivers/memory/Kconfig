@@ -225,6 +225,13 @@ config STM32_FMC2_EBI
 	  devices (like SRAM, ethernet adapters, FPGAs, LCD displays, ...) on
 	  SOCs containing the FMC2 External Bus Interface.
 
+config TACHYUM_MCC
+	tristate "Tachyum MCC"
+	depends on TACHYUM
+	select REGMAP_MMIO
+	help
+	 Driver for Tachyum memory controller
+
 source "drivers/memory/samsung/Kconfig"
 source "drivers/memory/tegra/Kconfig"
 

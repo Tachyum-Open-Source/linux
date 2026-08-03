@@ -283,6 +283,12 @@ $(foreach file, $(libfdt_files), \
 	$(eval CFLAGS_$(file) = -I $(srctree)/scripts/dtc/libfdt))
 lib-$(CONFIG_LIBFDT) += $(libfdt_files)
 
+ifdef CONFIG_TACHYUM
+# workaround for 'switch' in 'fdt_next_tag'
+# using VA table while MMU is off
+CFLAGS_fdt.o += -fno-jump-tables
+endif
+
 obj-$(CONFIG_BOOT_CONFIG) += bootconfig.o
 obj-$(CONFIG_BOOT_CONFIG_EMBED) += bootconfig-data.o
 

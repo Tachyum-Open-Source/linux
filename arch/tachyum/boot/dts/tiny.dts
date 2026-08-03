@@ -1,0 +1,238 @@
+/*
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ *
+ * Copyright (C) 2022 Tachyum, Inc.
+ *
+ * Device tree for tiny kernels
+ */
+#undef linux
+/dts-v1/;
+
+#define JOIN(a, b) JOINX(a, b)
+#define JOINX(a, b) a##b
+#define U32LO(x) ((x) & 0xFFFFFFFF)
+#define U32HI(x) (((x) >> 32) & 0xFFFFFFFF)
+
+#define FREQUENCY 50000000
+
+#define TACHYUMDTS_DCACHE_BLOCK_SIZE 0x80
+#define TACHYUMDTS_DCACHE_SETS 0x100
+#define TACHYUMDTS_DCACHE_SIZE 0x10000
+
+#define TACHYUMDTS_ICACHE_BLOCK_SIZE 0x80
+#define TACHYUMDTS_ICACHE_SETS 0x100
+#define TACHYUMDTS_ICACHE_SIZE 0x10000
+
+#define TACHYUMDTS_L2CACHE_BLOCK_SIZE 0x80
+#define TACHYUMDTS_L2CACHE_SETS 0x1000
+#define TACHYUMDTS_L2CACHE_SIZE 0x100000
+
+#if TACHYUM_CORES > 1
+#define TACHYUMDTS_HAS_TIC 1
+#endif
+
+/ {
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	compatible = "prodigy-virt";
+	model = "prodigy-virt,qemu";
+
+	memory@0lx {
+		device_type = "memory";
+		reg = <0 0 U32HI(TACHYUM_MEM_SIZE) U32LO(TACHYUM_MEM_SIZE)>;
+	};
+
+	reserved-memory {
+		ranges;
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		firmware {
+			reg = <0x00 0x00 0x00 0x200000>;
+		};
+	};
+
+	chosen {
+		/*
+		 * 'initramfs_async=0' - booting process waits until rootfs is fully unpacked.
+		 * It is enabled to simplify debugging in RTL sim.
+		 */
+#if defined(TACHYUM_SED_BOOTARGS)
+/* replaced externaly by sed */
+		bootargs = "earlycon=tachyum_tile,115200n8 console=ttyTILE0 initramfs_async=0 random.trust_bootloader=on TACHYUM_SED_BOOTARGS";
+#else
+		bootargs = "earlycon=tachyum_tile,115200n8 console=ttyTILE0 initramfs_async=0 random.trust_bootloader=on ";
+#endif
+		rng-seed = <0x610a24f9 0x7c2bb106 0x2963c834 0xd0a43a7b 0xe59fdf34 0xa84ceef7 0x38ad304b 0xce5417c1>;
+		stdout-path = &uart0;
+#if defined(TACHYUM_INITRD_START) && defined(TACHYUM_INITRD_END)
+		linux,initrd-start = <U32HI(TACHYUM_INITRD_START) U32LO(TACHYUM_INITRD_START)>;
+		linux,initrd-end = <U32HI(TACHYUM_INITRD_END) U32LO(TACHYUM_INITRD_END)>;
+#endif
+	};
+
+	uart0: tile-uart@1 {
+		compatible = "tachyum,tile-uart";
+		reg = <0x00 0x00 0x00 0x100>;
+	};
+
+	uart1: tile-uart@2 {
+		compatible = "tachyum,tile-uart";
+		reg = <0x01 0x00 0x00 0x100>;
+	};
+
+	watchdog@0 {
+		status = "okay";
+		compatible = "tachyum,wdt";
+		reg = <0x01 0x00 0x00 0x100>;
+	};
+
+	mcc@ff0200000000 {
+		reg = <0xff02 0x00 0x00 0x10000000>;
+		compatible = "tachyum,mcc";
+		status = "okay";
+	};
+
+	/*
+	 * The timer is driven entirely through CSRs - it has no MMIO window and
+	 * drivers/clocksource/timer-tachyum.c never looks at "reg". So it gets
+	 * no unit address and no "reg", and it sits at the root rather than
+	 * under an addressable bus, whose children are required to carry a
+	 * "reg" matching their unit address. TIMER_OF_DECLARE() locates the
+	 * node by compatible, wherever in the tree it happens to sit.
+	 */
+	timer {
+		compatible = "tachyum,timer";
+		status = "okay";
+	};
+
+#if TACHYUM_CORES > 1
+	/*
+	 * The IPI block is not memory-mapped: it is reached through the 'ipi'
+	 * instruction, and arch/tachyum/kernel/ipi.c reads the first cell of
+	 * "reg" as the NUMA/IPI node id. That makes "reg" an ID, not an
+	 * address, so the controllers hang off a plain container with
+	 * #address-cells = <1> / #size-cells = <0> - which keeps the unit
+	 * address and "reg" in agreement - rather than off an addressable bus,
+	 * whose children must have a "reg" holding a real bus address.
+	 * IRQCHIP_DECLARE()/of_irq_init() find the node by compatible.
+	 */
+	ipi-controllers {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		ipi-controller@0 {
+			compatible = "tachyum,ipi";
+			#interrupt-cells = <0x01>;
+			reg = <0x00>;
+			interrupt-controller;
+			cpus = <&cpu0_intr>, <&cpu1_intr>
+#if TACHYUM_CORES > 2
+			      , <&cpu2_intr>
+#endif
+#if TACHYUM_CORES > 3
+			      , <&cpu3_intr>
+#endif
+#if TACHYUM_CORES > 4
+			      , <&cpu4_intr>
+#endif
+#if TACHYUM_CORES > 5
+			      , <&cpu5_intr>
+#endif
+#if TACHYUM_CORES > 6
+			      , <&cpu6_intr>
+#endif
+#if TACHYUM_CORES > 7
+			      , <&cpu7_intr>
+#endif
+			;
+		};
+	};
+#endif
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		timebase-frequency = <FREQUENCY>;
+
+#define CPU 0
+#include "tachyum-cpu.dtsi"
+
+#if TACHYUM_CORES > 1
+#define CPU 1
+#include "tachyum-cpu.dtsi"
+
+#if TACHYUM_CORES > 2
+#define CPU 2
+#include "tachyum-cpu.dtsi"
+#endif
+
+#if TACHYUM_CORES > 3
+#define CPU 3
+#include "tachyum-cpu.dtsi"
+#endif
+
+#if TACHYUM_CORES > 4
+#define CPU 4
+#include "tachyum-cpu.dtsi"
+#endif
+
+#if TACHYUM_CORES > 5
+#define CPU 5
+#include "tachyum-cpu.dtsi"
+#endif
+
+#if TACHYUM_CORES > 6
+#define CPU 6
+#include "tachyum-cpu.dtsi"
+#endif
+
+#if TACHYUM_CORES > 7
+#define CPU 7
+#include "tachyum-cpu.dtsi"
+#endif
+
+		cpu-map {
+			cluster0 {
+				core0 {
+					cpu = <&cpu0>;
+				};
+				core1 {
+					cpu = <&cpu1>;
+				};
+#if TACHYUM_CORES > 2
+				core2 {
+					cpu = <&cpu2>;
+				};
+#endif
+#if TACHYUM_CORES > 3
+				core3 {
+					cpu = <&cpu3>;
+				};
+#endif
+#if TACHYUM_CORES > 4
+				core4 {
+					cpu = <&cpu4>;
+				};
+#endif
+#if TACHYUM_CORES > 5
+				core5 {
+					cpu = <&cpu5>;
+				};
+#endif
+#if TACHYUM_CORES > 6
+				core6 {
+					cpu = <&cpu6>;
+				};
+#endif
+#if TACHYUM_CORES > 7
+				core7 {
+					cpu = <&cpu7>;
+				};
+#endif
+			};
+		};
+#else
+		};
+#endif
+	};
+};

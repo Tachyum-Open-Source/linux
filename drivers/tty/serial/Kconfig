@@ -18,6 +18,16 @@ source "drivers/tty/serial/8250/Kconfig"
 
 comment "Non-8250 serial port support"
 
+config SERIAL_TACHYUM_TILE
+	bool "Tachyum tile serial support"
+	select SERIAL_CORE
+	select SERIAL_CORE_CONSOLE
+	select SERIAL_EARLYCON
+	depends on TACHYUM
+	help
+	  Enable the Tachyum Tile UART driver. It handles RX/TX in
+	  exception IRQ mode and provides the ttyTILE console.
+
 config SERIAL_AMBA_PL010
 	tristate "ARM AMBA PL010 serial port support"
 	depends on ARM_AMBA || COMPILE_TEST

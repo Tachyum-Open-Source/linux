@@ -1,0 +1,303 @@
+[
+  {
+    "EventCode": "0x0321",
+    "EventName": "be.retired.instructions",
+    "BriefDescription": "Number of instructions that have been retired (same as fixed counter).",
+    "PublicDescription": "Counts the number of instructions that have been retired (excludes NOP instructions).  This count is the same as the core.retired fixed counter but allows an additional retired instruction count to be based on process level.  For example, core.retired can count retired instructions at all process levels while this counter could count only at user level."
+  }, {
+    "EventCode": "0x0301",
+    "EventName": "be.retired.br",
+    "BriefDescription": "Retired Branch (Any Type) (Does not include exceptions or interrupts)",
+    "PublicDescription": "Counts the number of retired branch instructions (any Type). Does not include exceptions or interrupts."
+  }, {
+    "EventCode": "0x0332",
+    "EventName": "be.retired.uconditional_branch",
+    "BriefDescription": "Retired Unconditional Branch (jmp, jmpr, jsr, jsrr) Instruction",
+    "PublicDescription": "Counts the number of retired unconditional branch instructions (jmp, jmpr, jsr, jsrr)"
+  }, {
+    "EventCode": "0x0302",
+    "EventName": "be.retired.br.mispred",
+    "BriefDescription": "Retired Branch (Any Type) Mispredict",
+    "PublicDescription": "Counts the number of retired branch instructions (any type) that were mis-predicted"
+  }, {
+    "EventCode": "0x0303",
+    "EventName": "be.retired.cbr",
+    "BriefDescription": "Retired Conditional Branch",
+    "PublicDescription": "Counts the number of retired conditional branch instructions"
+  }, {
+    "EventCode": "0x0304",
+    "EventName": "be.retired.cbr.taken",
+    "BriefDescription": "Retired Conditional Branch Taken",
+    "PublicDescription": "Counts the number of retired conditional branch instructions where the branch was taken"
+  }, {
+    "EventCode": "0x0335",
+    "EventName": "be.retired.cbr.ntaken",
+    "BriefDescription": "Retired Conditional Branch Not Taken",
+    "PublicDescription": "Counts the number of retired conditional branch instructions where the branch was not taken"
+  }, {
+    "EventCode": "0x0305",
+    "EventName": "be.retired.cbr.mispred",
+    "BriefDescription": "Retired Conditional Branch Mispredict",
+    "PublicDescription": "Counts the number of retired conditional branch instructions which were mis-predicted"
+  }, {
+    "EventCode": "0x0333",
+    "EventName": "be.retired.cbr.taken.mispredict",
+    "BriefDescription": "Retired Conditional Branch Taken and Mispredicted (i.e. was predicted not taken)",
+    "PublicDescription": "Counts the number of retired conditional branch instructions which were taken and mis-predicted (i.e. predicted not taken)"
+  }, {
+    "EventCode": "0x0334",
+    "EventName": "be.retired.cbr.ntaken.mispredict",
+    "BriefDescription": "Retired Conditional Branch Not Taken and Mispredicted (i.e. was predicted taken)",
+    "PublicDescription": "Counts the number of retired conditional branch instructions which were not taken and mis-predicted (i.e. predicted taken)"
+  }, {
+    "EventCode": "0x0306",
+    "EventName": "be.retired.ret",
+    "BriefDescription": "Retired RET Instruction",
+    "PublicDescription": "Counts the number of retired RET instructions"
+  }, {
+    "EventCode": "0x0307",
+    "EventName": "be.retired.ret.mispred",
+    "BriefDescription": "Retired RET Instruction Mispredict",
+    "PublicDescription": "Counts the number of retired RET instructions that were mis-predicted"
+  }, {
+    "EventCode": "0x0308",
+    "EventName": "be.retired.ibr",
+    "BriefDescription": "Retired Indirect Branch Instruction (jmpr, jssr)",
+    "PublicDescription": "Counts the number of retired indirect branch instructions (jmpr, jssr)"
+  }, {
+    "EventCode": "0x0309",
+    "EventName": "be.retired.ibr.mispred",
+    "BriefDescription": "Retired Indirect Branch Instruction (jmpr, jssr) Mispredict",
+    "PublicDescription": "Counts the number of retired indirect branch instructions (jmpr, jssr) that were mis-predicted"
+  }, {
+    "EventCode": "0x031e",
+    "EventName": "be.retired.call",
+    "BriefDescription": "Retired CALL Instructions (jsr and jssr)",
+    "PublicDescription": "Counts the number of retired CALL instructions (jsr and jssr)"
+  }, {
+    "EventCode": "0x031f",
+    "EventName": "be.retired.call.indirect",
+    "BriefDescription": "Retired Indirect CALL instructions (jssr)",
+    "PublicDescription": "Counts the number of retired indirect CALL instructions (jssr)"
+  }, {
+    "EventCode": "0x0320",
+    "EventName": "be.retired.call.mispred",
+    "BriefDescription": "Retired Indirect CALL Mis-Predictions (jssr)",
+    "PublicDescription": "Counts the number of retired indirect CALL instructions (jssr) which were mis-predicted"
+  }, {
+    "EventCode": "0x0351",
+    "EventName": "be.retired.nop",
+    "BriefDescription": "Retired NOP instructions.",
+    "PublicDescription": "Counts the number of retired NOP instructions. NOP instructions are not counted by the be.retired.instructions and core.retired counters.  Also, a NOP is not considered a retired instruction by any other counters."
+  }, {
+    "EventCode": "0x0352",
+    "EventName": "be.retired.mov",
+    "BriefDescription": "Retired MOV instructions.",
+    "PublicDescription": "Counts the number of retired MOV instructions."
+  }, {
+    "EventCode": "0x030a",
+    "EventName": "be.decode.stall",
+    "BriefDescription": "Decode/Renamer Pipeline Stall",
+    "PublicDescription": "Counts the number of cycles that the Decode/Renamer pipeline is stalled.  The decode/renamer is stalled when any of the following is asserting stall - Any instruction scheduler, the load queue, the store queue, the ROB, any renamer."
+  }, {
+    "EventCode": "0x030b",
+    "EventName": "be.dcache.stall",
+    "BriefDescription": "Dcache Stall",
+    "PublicDescription": "Counts the number of cycles that the Dcache stall is asserted."
+  }, {
+    "EventCode": "0x030c",
+    "EventName": "be.renamer.stall",
+    "BriefDescription": "Renamer (Any) Stall",
+    "PublicDescription": "Counts the number of cycles that any renamer is asserting stall indicating a renamer has no free physical registers to allocate."
+  }, {
+    "EventCode": "0x030d",
+    "EventName": "be.renamer.stall.int",
+    "BriefDescription": "Integer Renamer Stall",
+    "PublicDescription": "Counts the number of cycles that the integer register renamer is asserting stall indicating the integer register renamer has no free physical registers to allocate."
+  }, {
+    "EventCode": "0x030e",
+    "EventName": "be.renamer.stall.vec",
+    "BriefDescription": "Vector Renamer Stall",
+    "PublicDescription": "Counts the number of cycles that the vector register renamer is asserting stall indicating the vector register renamer has no free physical registers to allocate."
+  }, {
+    "EventCode": "0x030f",
+    "EventName": "be.renamer.stall.mask",
+    "BriefDescription": "Mask Renamer Stall",
+    "PublicDescription": "Counts the number of cycles that the mask register renamer is asserting stall indicating the mask register renamer has no free physical registers to allocate."
+  }, {
+    "EventCode": "0x0310",
+    "EventName": "be.rob.stall",
+    "BriefDescription": "ROB Stall",
+    "PublicDescription": "Counts the number of cycles that the ROB (Re-Order Buffer) is asserting stall indicating the ROB has no free enrties (i.e. the ROB is full)"
+  }, {
+    "EventCode": "0x031d",
+    "EventName": "be.rob.empty",
+    "BriefDescription": "ROB Empty",
+    "PublicDescription": "Counts the number of cycles that the ROB (Re-Order Buffer) is empty"
+  }, {
+    "EventCode": "0x0311",
+    "EventName": "be.sch.stall",
+    "BriefDescription": "Scheduler (Any) Stall",
+    "PublicDescription": "Counts the number of cycles that any instruction scheduler is asserting stall"
+  }, {
+    "EventCode": "0x0328",
+    "EventName": "be.isch.stall",
+    "BriefDescription": "Stall by any Integer Scheduler",
+    "PublicDescription": "Counts the number of cycles that any Integer Scheduler is asserting stall"
+  }, {
+    "EventCode": "0x0312",
+    "EventName": "be.sch0.stall.int",
+    "BriefDescription": "Integer Scheduler 0 Stall",
+    "PublicDescription": "Counts the number of cycles that Integer Scheduler 0 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0313",
+    "EventName": "be.sch1.stall.int",
+    "BriefDescription": "Integer Scheduler 1 Stall",
+    "PublicDescription": "Counts the number of cycles that Integer Scheduler 1 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0314",
+    "EventName": "be.sch2.stall.int",
+    "BriefDescription": "Integer Scheduler 2 Stall",
+    "PublicDescription": "Counts the number of cycles that Integer Scheduler 2 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0315",
+    "EventName": "be.sch3.stall.int",
+    "BriefDescription": "Integer Scheduler 3 Stall",
+    "PublicDescription": "Counts the number of cycles that Integer Scheduler 3 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0329",
+    "EventName": "be.ldsch.stall",
+    "BriefDescription": "Stall by any Load Scheduler",
+    "PublicDescription": "Counts the number of cycles that any Load Scheduler is asserting stall"
+  }, {
+    "EventCode": "0x0316",
+    "EventName": "be.sch0.stall.load",
+    "BriefDescription": "Load Scheduler 0 Stall",
+    "PublicDescription": "Counts the number of cycles that Load Scheduler 0 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0317",
+    "EventName": "be.sch1.stall.load",
+    "BriefDescription": "Load Scheduler 1 Stall",
+    "PublicDescription": "Counts the number of cycles that Load Scheduler 1 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x032a",
+    "EventName": "be.stsch.stall",
+    "BriefDescription": "Stall by any Store Scheduler",
+    "PublicDescription": "Counts the number of cycles that any Store Scheduler is asserting stall"
+  }, {
+    "EventCode": "0x0318",
+    "EventName": "be.sch0.stall.store",
+    "BriefDescription": "Store Scheduler 0 Stall",
+    "PublicDescription": "Counts the number of cycles that Store Scheduler 0 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x0319",
+    "EventName": "be.sch1.stall.store",
+    "BriefDescription": "Store Scheduler 1 Stall",
+    "PublicDescription": "Counts the number of cycles that Store Scheduler 1 is asserting stall. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x031a",
+    "EventName": "be.sch.stall.vec",
+    "BriefDescription": "Vector Scheduler Stall",
+    "PublicDescription": "Counts the number of cycles that the vector scheduler is asserting stall.  Note that there is a single vector scheduler which schedules instructions for both vector unit pipelines. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x032b",
+    "EventName": "be.msksch.stall",
+    "BriefDescription": "Stall by Mask Scheduler",
+    "PublicDescription": "Counts the number of cycles that the mask scheduler is asserting stall.  Note that there is a single vector scheduler which schedules instructions for both mask unit pipelines. The scheduler asserts stall when it cannot accept more instructions (i.e. is full)."
+  }, {
+    "EventCode": "0x031b",
+    "EventName": "be.ldq.stall.full",
+    "BriefDescription": "Load Queue Full Stall",
+    "PublicDescription": "Counts the number of cycles that the load queue is asserting stall (i.e. load queue is full)"
+  }, {
+    "EventCode": "0x031c",
+    "EventName": "be.stq.stall.full",
+    "BriefDescription": "Store Queue Full Stall",
+    "PublicDescription": "Counts the number of cycles that the store queue is asserting stall (i.e. store queue is full)"
+  }, {
+    "EventCode": "0x0346",
+    "EventName": "be.retired.cycles.min1",
+    "BriefDescription": "Cycles Where one or more Instructions Are Retired",
+    "PublicDescription": "Counts the number of cycles when at least one or more instructions are retired"
+  }, {
+    "EventCode": "0x0347",
+    "EventName": "be.retired.cycles.none",
+    "BriefDescription": "Cycles Where No Instructions Were Retired",
+    "PublicDescription": "Counts the number of cycles where no instructions are retired"
+  }, {
+    "EventCode": "0x0368",
+    "EventName": "be.retired.none.empty",
+    "BriefDescription": "Cycles Where No Instructions Were Retired and ROB is Empty",
+    "PublicDescription": "Counts the number of cycles where no instructions are retired and the ROB (Re-Order Buffer) is empty"
+  }, {
+    "EventCode": "0x0353",
+    "EventName": "be.instructions.issued.any",
+    "BriefDescription": "Instructions issued by any scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any scheduler"
+  }, {
+    "EventCode": "0x0354",
+    "EventName": "be.instructions.issued.integer",
+    "BriefDescription": "Instructions issued by any integer scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any integer scheduler"
+  }, {
+    "EventCode": "0x0355",
+    "EventName": "be.instructions.issued.load",
+    "BriefDescription": "Instructions issued by any load scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any load scheduler"
+  }, {
+    "EventCode": "0x0356",
+    "EventName": "be.instructions.issued.store",
+    "BriefDescription": "Instructions issued by any store scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any store scheduler"
+  }, {
+    "EventCode": "0x0357",
+    "EventName": "be.instructions.issued.mask",
+    "BriefDescription": "Instructions issued by any mask scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any mask scheduler"
+  }, {
+    "EventCode": "0x0358",
+    "EventName": "be.instructions.issued.vector",
+    "BriefDescription": "Vector instructions issued by any vector scheduler",
+    "PublicDescription": "Counts the number of instructions issued by any vector scheduler"
+  }, {
+    "EventCode": "0x0359",
+    "EventName": "be.instructions.issued.scalar",
+    "BriefDescription": "Floating Point scalar instructions issued by any vector scheduler",
+    "PublicDescription": "Counts the number of Floating Point scalar instructions issued by any vector scheduler"
+  }, {
+    "EventCode": "0x0364",
+    "EventName": "be.integer_divider_busy",
+    "BriefDescription": "Cycles that integer divider is busy",
+    "PublicDescription": "Counts the number of cycles that the integer divider is busy"
+  }, {
+    "EventCode": "0x0365",
+    "EventName": "be.integer_divider_instructions",
+    "BriefDescription": "Integer Divide Instructions Issued",
+    "PublicDescription": "Counts the number of Integer divide instructions that were issued"
+  }, {
+    "EventCode": "0x0366",
+    "EventName": "be.fp_divider_busy",
+    "BriefDescription": "Cycles that Floating-Point divider is busy",
+    "PublicDescription": "Counts the number of cycles that the Floating-Point divider is busy"
+  }, {
+    "EventCode": "0x0367",
+    "EventName": "be.fp_divider_instructions",
+    "BriefDescription": "Floating-Point Divide Instructions Issued",
+    "PublicDescription": "Counts the number of Floating-Point divide instructions that were issued"
+  }, {
+    "EventCode": "0x036e",
+    "EventName": "be.ipu.instr.tagged",
+    "BriefDescription": "Instructions tagged by IPU",
+    "PublicDescription": "Counts the number of instructions that were tagged by the IPU"
+  }, {
+    "EventCode": "0x036f",
+    "EventName": "be.ipu.instr.tagged.retired",
+    "BriefDescription": "Instructions tagged by IPU that retired",
+    "PublicDescription": "Counts the number of instructions tagged by the IPU that were retired"
+  }, {
+    "EventCode": "0x0378",
+    "EventName": "be.vector.sched_throttling",
+    "BriefDescription": "Cycles Scheduler did not issue instruction to Vector Unit due to previously issued multi-cycle instruction",
+    "PublicDescription": "Counts the number of cycles that the vector scheduler did not issue an instruction (which could have been issued) to the Vector Unit because a multi-cycle instruction was in progress.  A multi-cycle instruction uses more than 1 cycle of a resource in the vector unit pipeline."
+  }
+]

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+lib-y	+= delay.o
+lib-y	+= memcpy.o
+lib-y	+= memmove.o
+lib-y	+= memset.o
+lib-y	+= uaccess.o
+lib-y	+= clear_page.o
+lib-y	+= copy_page.o
+lib-y	+= clr_cpy_page.o
+lib-y	+= reg_utils.o
+obj-$(CONFIG_CRC32) += crc32.o

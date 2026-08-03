@@ -24,6 +24,13 @@
 static __initdata bool csum_present;
 static __initdata u32 io_csum;
 
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+#include <asm/tachyum_md5.h>
+#define TACHYUM_MD5_STR_LEN (34)
+MD5Context g_md5_cpio_hash = {0};
+MD5Context g_md5_incdata_hash = {0};
+#endif
+
 static ssize_t __init xwrite(struct file *file, const unsigned char *p,
 		size_t count, loff_t *pos)
 {
@@ -477,6 +484,11 @@ static long __init flush_buffer(void *bufv, unsigned long len)
 	long origLen = len;
 	if (message)
 		return -1;
+
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+	md5Update(&g_md5_cpio_hash, buf, len);
+#endif
+
 	while ((written = write_buffer(buf, len)) < len && !message) {
 		char c = buf[written];
 		if (c == '0') {
@@ -519,11 +531,17 @@ static char * __init unpack_to_rootfs(char *buf, unsigned long len)
 		if (*buf == '0' && !(this_header & 3)) {
 			state = Start;
 			written = write_buffer(buf, len);
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+			md5Update(&g_md5_cpio_hash, buf, written);
+#endif
 			buf += written;
 			len -= written;
 			continue;
 		}
 		if (!*buf) {
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+			md5Update(&g_md5_cpio_hash, buf, 1);
+#endif
 			buf++;
 			len--;
 			this_header++;
@@ -703,12 +721,59 @@ static void __init populate_initrd_image(char *err)
 }
 #endif /* CONFIG_BLK_DEV_RAM */
 
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+void convert_nibble(u8 nibble, char *str) {
+	nibble = nibble & 0xf;
+	if (nibble < 10)
+		*str = nibble + '0';
+	else
+		*str = nibble - 10 + 'a';
+}
+
+void md5digest_to_str(MD5Context *ctx, char *output_str)
+{
+	unsigned int i;
+	for(i = 0; i < 16; ++i){
+		convert_nibble(ctx->digest[i] >> 4, output_str++);
+		convert_nibble(ctx->digest[i], output_str++);
+	}
+}
+#endif
+
 static void __init do_populate_rootfs(void *unused, async_cookie_t cookie)
 {
+	char *err;
+
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+	extern char cpio_hash[];
+	extern char incdata_hash[];
+	char cpio_hash_md5str[TACHYUM_MD5_STR_LEN] = {0};
+	char incdata_hash_md5str[TACHYUM_MD5_STR_LEN] = {0};
+
+	md5Init(&g_md5_incdata_hash);
+	md5Update(&g_md5_incdata_hash, __initramfs_start, __initramfs_size);
+	md5Finalize(&g_md5_incdata_hash);
+	md5digest_to_str(&g_md5_incdata_hash, incdata_hash_md5str);
+	printk("MD5 INCDATA '%s' vs runtime MD5 '%s'\n", incdata_hash, incdata_hash_md5str);
+	if (__initramfs_size && strcmp(incdata_hash, incdata_hash_md5str))
+		panic("INCDATA MD5 hash does not match !");
+
+	md5Init(&g_md5_cpio_hash);
+#endif
+
 	/* Load the built in initramfs */
-	char *err = unpack_to_rootfs(__initramfs_start, __initramfs_size);
+	err = unpack_to_rootfs(__initramfs_start, __initramfs_size);
 	if (err)
 		panic_show_mem("%s", err); /* Failed to decompress INTERNAL initramfs */
+
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+	md5Finalize(&g_md5_cpio_hash);
+
+	md5digest_to_str(&g_md5_cpio_hash, cpio_hash_md5str);
+	printk("MD5 '%s' vs runtime MD5 '%s'\n", cpio_hash, cpio_hash_md5str);
+	if (__initramfs_size && strcmp(cpio_hash, cpio_hash_md5str))
+		panic("CPIO MD5 hash does not match !");
+#endif
 
 	if (!initrd_start || IS_ENABLED(CONFIG_INITRAMFS_FORCE))
 		goto done;

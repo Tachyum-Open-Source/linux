@@ -116,7 +116,11 @@ struct kmem_cache *fanotify_fid_event_cachep __ro_after_init;
 struct kmem_cache *fanotify_path_event_cachep __ro_after_init;
 struct kmem_cache *fanotify_perm_event_cachep __ro_after_init;
 
+#if defined(CONFIG_TACHYUM)
+#define FANOTIFY_EVENT_ALIGN sizeof(__aligned_u64)
+#else
 #define FANOTIFY_EVENT_ALIGN 4
+#endif
 #define FANOTIFY_FID_INFO_HDR_LEN \
 	(sizeof(struct fanotify_event_info_fid) + sizeof(struct file_handle))
 #define FANOTIFY_PIDFD_INFO_HDR_LEN \

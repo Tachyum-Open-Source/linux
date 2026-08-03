@@ -1468,6 +1468,9 @@ endif
 if SPARC
 source "arch/sparc/crypto/Kconfig"
 endif
+if TACHYUM
+source "arch/tachyum/crypto/Kconfig"
+endif
 if X86
 source "arch/x86/crypto/Kconfig"
 endif

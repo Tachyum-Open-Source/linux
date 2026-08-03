@@ -1,0 +1,378 @@
+[
+  {
+    "EventCode": "0x0201",
+    "EventName": "dcache.access",
+    "BriefDescription": "D-cache accesses",
+    "PublicDescription": "D-cache access count (both loads and stores)."
+  }, {
+    "EventCode": "0x0202",
+    "EventName": "dcache.access_hit",
+    "BriefDescription": "D-cache access hits",
+    "PublicDescription": "This counts the number D-cache access hits (both loads and stores)."
+  }, {
+    "EventCode": "0x0203",
+    "EventName": "dcache.access_miss",
+    "BriefDescription": "D-cache access misses",
+    "PublicDescription": "This counts the number D-cache access misses (both loads and stores)."
+  }, {
+    "EventCode": "0x0204",
+    "EventName": "dcache.access_miss_unique",
+    "BriefDescription": "D-cache unique access misses",
+    "PublicDescription": "This counts the number of D-cache accesses which result in a L2 fetch request being made (both loads and stores). Subsequent misses to the same cache-line are coalesced."
+  }, {
+    "EventCode": "0x0205",
+    "EventName": "dcache.load",
+    "BriefDescription": "D-cache loads",
+    "PublicDescription": "This counts the number of D-cache accesses from load instructions."
+  }, {
+    "EventCode": "0x0206",
+    "EventName": "dcache.load_hit",
+    "BriefDescription": "D-cache load hits",
+    "PublicDescription": "This counts the number of D-cache load hits."
+  }, {
+    "EventCode": "0x0207",
+    "EventName": "dcache.load_miss",
+    "BriefDescription": "D-cache load misses",
+    "PublicDescription": "This counts the number of D-cache load misses."
+  }, {
+    "EventCode": "0x0208",
+    "EventName": "dcache.load_miss_unique",
+    "BriefDescription": "D-cache unique load misses",
+    "PublicDescription": "This counts the number of D-cache loads which result in a cache-line fetch request being made."
+  }, {
+    "EventCode": "0x0209",
+    "EventName": "dcache.dtlb_load_hit",
+    "BriefDescription": "DTLB load hits",
+    "PublicDescription": "This counts the number of DTLB load hits."
+  }, {
+    "EventCode": "0x020a",
+    "EventName": "dcache.dtlb_load_miss",
+    "BriefDescription": "DTLB load misses",
+    "PublicDescription": "This counts the number of DTLB load misses."
+  }, {
+    "EventCode": "0x020b",
+    "EventName": "dcache.dtlb_load_c1_hit",
+    "BriefDescription": "DTLB load cache1 hits",
+    "PublicDescription": "This counts the number load accesses which result in a hit in the DTLB cache1 structure."
+  }, {
+    "EventCode": "0x020c",
+    "EventName": "dcache.dtlb_load_c1_miss",
+    "BriefDescription": "DTLB load cache1 misses",
+    "PublicDescription": "This counts the number load accesses which result in a miss in the DTLB cache1 structure."
+  }, {
+    "EventCode": "0x020d",
+    "EventName": "dcache.dtlb_load_c1_miss_dtlb_hit",
+    "BriefDescription": "DTLB load cache1 miss DTLB hits",
+    "PublicDescription": "This counts the number of load events which are DTLB hits, but DTLB cache1 misses."
+  }, {
+    "EventCode": "0x020e",
+    "EventName": "dcache.dtlb_load_tlb_hit",
+    "BriefDescription": "DTLB load TLB hits",
+    "PublicDescription": "This counts the number of load accesses which result in TLB hits. Requests to TLB can be made from DTLB misses or DTLB hits without adequate access permisions."
+  }, {
+    "EventCode": "0x020f",
+    "EventName": "dcache.dtlb_load_walk_completed",
+    "BriefDescription": "DTLB load walks completed",
+    "PublicDescription": "This counts the number of TLB walks caused by loads."
+  }, {
+    "EventCode": "0x0214",
+    "EventName": "dcache.store",
+    "BriefDescription": "D-cache stores",
+    "PublicDescription": "This counts the number of D-cache stores."
+  }, {
+    "EventCode": "0x0215",
+    "EventName": "dcache.store_hit",
+    "BriefDescription": "D-cache store hits",
+    "PublicDescription": "This counts the number of D-cache store hits."
+  }, {
+    "EventCode": "0x0216",
+    "EventName": "dcache.store_miss",
+    "BriefDescription": "D-cache store misses",
+    "PublicDescription": "This counts the number of D-cache store misses."
+  }, {
+    "EventCode": "0x0217",
+    "EventName": "dcache.store_miss_unique",
+    "BriefDescription": "D-cache unique store misses",
+    "PublicDescription": "This counts the number of store accesses which result in an L2 fetch request being made."
+  }, {
+    "EventCode": "0x0218",
+    "EventName": "dcache.dtlb_store_hit",
+    "BriefDescription": "DTLB store hits",
+    "PublicDescription": "This counts the number of DTLB store hits."
+  }, {
+    "EventCode": "0x0219",
+    "EventName": "dcache.dtlb_store_miss",
+    "BriefDescription": "DTLB store misses",
+    "PublicDescription": "This counts the number of DTLB store misses."
+  }, {
+    "EventCode": "0x021a",
+    "EventName": "dcache.dtlb_store_c1_hit",
+    "BriefDescription": "DTLB store cache1 hits",
+    "PublicDescription": "This counts the number of DTLB cache1 store hits."
+  }, {
+    "EventCode": "0x021b",
+    "EventName": "dcache.dtlb_store_c1_miss",
+    "BriefDescription": "DTLB store cache1 misses",
+    "PublicDescription": "This counts the number of DTLB cache1 store misses."
+  }, {
+    "EventCode": "0x021c",
+    "EventName": "dcache.dtlb_store_c1_miss_dtlb_hit",
+    "BriefDescription": "DTLB store cache1 miss DTLB hits",
+    "PublicDescription": "This counts the number of store events which are DTLB hits, but DTLB cache1 misses."
+  }, {
+    "EventCode": "0x021d",
+    "EventName": "dcache.dtlb_store_tlb_hit",
+    "BriefDescription": "DTLB store TLB hits",
+    "PublicDescription": "This counts the number of TLB hits caused by stores."
+  }, {
+    "EventCode": "0x021e",
+    "EventName": "dcache.dtlb_store_walk_completed",
+    "BriefDescription": "DTLB store walks completed",
+    "PublicDescription": "This counts the number of TLB walks caused by stores."
+  }, {
+    "EventCode": "0x0223",
+    "EventName": "dcache.pfetch",
+    "BriefDescription": "D-cache hardware prefetches",
+    "PublicDescription": "This counts the number of hardware prefetches."
+  }, {
+    "EventCode": "0x0224",
+    "EventName": "dcache.pfetch_hit",
+    "BriefDescription": "D-cache hardware prefetch hits",
+    "PublicDescription": "This counts the number of hardware prefetches which result in a D-cache hit. These prefetches are not executed and no L2 request is made since the cache-line is alredy present in D-cache."
+  }, {
+    "EventCode": "0x0225",
+    "EventName": "dcache.pfetch_miss",
+    "BriefDescription": "D-cache hardware prefetch misses",
+    "PublicDescription": "This counts the number of hardware prefetches which result in a D-cache miss. These misses are further coalesced such that multiple misses to the same cache-line will result in a single L2 fetch request being made."
+  }, {
+    "EventCode": "0x0226",
+    "EventName": "dcache.pfetch_l2_requests",
+    "BriefDescription": "D-cache hardware prefetch L2 requests",
+    "PublicDescription": "This counts the number of L2 fetch requests made due to hardware prefetches."
+  }, {
+    "EventCode": "0x0227",
+    "EventName": "dcache.load_fill",
+    "BriefDescription": "D-cache load fills",
+    "PublicDescription": "This counts the number line fills caused by loads."
+  }, {
+    "EventCode": "0x0228",
+    "EventName": "dcache.load_evict_clean",
+    "BriefDescription": "D-cache load clean evictions",
+    "PublicDescription": "This counts the number of clean evictions caused by load fills."
+  }, {
+    "EventCode": "0x0229",
+    "EventName": "dcache.load_evict_dirty",
+    "BriefDescription": "D-cache load dirty evictions",
+    "PublicDescription": "This counts the number of dirty evictions caused by load fills."
+  }, {
+    "EventCode": "0x022a",
+    "EventName": "dcache.store_fill",
+    "BriefDescription": "D-cache store fills",
+    "PublicDescription": "This counts the number of line fills caused by stores."
+  }, {
+    "EventCode": "0x022b",
+    "EventName": "dcache.store_evict_clean",
+    "BriefDescription": "D-cache store clean evictions",
+    "PublicDescription": "This counts the number of clean evictions caused by store fills."
+  }, {
+    "EventCode": "0x022c",
+    "EventName": "dcache.store_evict_dirty",
+    "BriefDescription": "D-cache store dirty evictions",
+    "PublicDescription": "This counts the number of dirty evictions caused by store fills."
+  }, {
+    "EventCode": "0x022d",
+    "EventName": "dcache.alias",
+    "BriefDescription": "D-cache alias responses",
+    "PublicDescription": "This counts the number of alias responses received from L2. An alias is detected when an L2 fetch request is made for a cache line which is already present in D-cache in a different location."
+  }, {
+    "EventCode": "0x022e",
+    "EventName": "dcache.alias_evict_clean",
+    "BriefDescription": "D-cache alias clean evictions",
+    "PublicDescription": "This counts the number of clean evictions caused by alias responses."
+  }, {
+    "EventCode": "0x022f",
+    "EventName": "dcache.alias_evict_dirty",
+    "BriefDescription": "D-cache alias dirty evictions",
+    "PublicDescription": "This counts the number of dirty evictions caused by alias responses."
+  }, {
+    "EventCode": "0x0230",
+    "EventName": "dcache.l2_evict",
+    "BriefDescription": "D-cache L2 eviction requests",
+    "PublicDescription": "This counts the number of eviction requests received from L2."
+  }, {
+    "EventCode": "0x0231",
+    "EventName": "dcache.l2_evict_clean",
+    "BriefDescription": "D-cache L2 requested clean evictions",
+    "PublicDescription": "This counts the number of clean evictions caused by L2 eviction requests."
+  }, {
+    "EventCode": "0x0232",
+    "EventName": "dcache.l2_evict_dirty",
+    "BriefDescription": "D-cache L2 requested dirty evictions",
+    "PublicDescription": "This counts the number of dirty evictions caused by L2 eviction requests."
+  }, {
+    "EventCode": "0x0238",
+    "EventName": "dcache.uncacheable",
+    "BriefDescription": "D-cache uncacheable accesses",
+    "PublicDescription": "This counts the number of load and store instructions which are detected as uncacheable. Uncacheables are indicated by the memory attributes defined in the PTE entry for the page."
+  }, {
+    "EventCode": "0x0239",
+    "EventName": "dcache.uncacheable_load",
+    "BriefDescription": "D-cache uncacheable loads",
+    "PublicDescription": "This counts the number of uncacheable loads received."
+  }, {
+    "EventCode": "0x023a",
+    "EventName": "dcache.uncacheable_store",
+    "BriefDescription": "D-cache uncacheable stores",
+    "PublicDescription": "This counts the number of uncacheable stores received."
+  }, {
+    "EventCode": "0x023b",
+    "EventName": "dcache.refetch_raw",
+    "BriefDescription": "D-cache re-fetch RAW",
+    "PublicDescription": "This counts the number of re-fetches due to RAW violations."
+  }, {
+    "EventCode": "0x023c",
+    "EventName": "dcache.refetch_data_missing",
+    "BriefDescription": "D-cache re-fetch data missing",
+    "PublicDescription": "This counts the number of re-fetches due to missing store-queue data. This happens when a younger loads matches an older store in store-queue, but the store data for the older store has not been issued yet."
+  }, {
+    "EventCode": "0x023d",
+    "EventName": "dcache.refetch_cerror",
+    "BriefDescription": "D-cache re-fetch correctable error",
+    "PublicDescription": "This counts the number of re-fetches due to correctable errors. The correctable errors are corrected in the background so that when the instruction is re-issued the corrected data will be available."
+  }, {
+    "EventCode": "0x023e",
+    "EventName": "dcache.sq_overlap_full",
+    "BriefDescription": "Store-queue full-overlaps",
+    "PublicDescription": "This counts the number of full-overlap hits detected in store-queue. A full-overlap indicates that a load can be completed using only data contained within the store-queue. This data may be contained in a single store-queue entry, or may span across multiple store-queue entries."
+  }, {
+    "EventCode": "0x023f",
+    "EventName": "dcache.sq_overlap_partial",
+    "BriefDescription": "Store-queue partial-overlaps",
+    "PublicDescription": "This counts the number of partial-overlap hits detected in store-queue."
+  }, {
+    "EventCode": "0x0240",
+    "EventName": "dcache.rmw",
+    "BriefDescription": "D-cache read-modify-writes",
+    "PublicDescription": "This counts the number of read-modify-writes performed during store commits to D-cache."
+  }, {
+    "EventCode": "0x0241",
+    "EventName": "dcache.atomic",
+    "BriefDescription": "D-cache atomics",
+    "PublicDescription": "This counts the number of atomics received. Events counted: load-lock, store-conditional"
+  }, {
+    "EventCode": "0x0242",
+    "EventName": "dcache.atomic_loads",
+    "BriefDescription": "D-cache Atomic loads",
+    "PublicDescription": "This counts the number of atomic loads received. Events counted: load-lock"
+  }, {
+    "EventCode": "0x0243",
+    "EventName": "dcache.atomic_stores",
+    "BriefDescription": "D-cache Atomic stores",
+    "PublicDescription": "This counts the number of atomic stores received. Events counted: store-conditional"
+  }, {
+    "EventCode": "0x0244",
+    "EventName": "dcache.l2_pending_fetch_wait",
+    "BriefDescription": "D-cache L2 pending fetch wait",
+    "PublicDescription": "This counts the number of cycles pending fetch requests to L2 cannot be issued due to backpressure."
+  }, {
+    "EventCode": "0x0245",
+    "EventName": "dcache.lq_occupancy",
+    "BriefDescription": "Load-queue occupancy",
+    "PublicDescription": "This shows the number of entries currently in load-queue."
+  }, {
+    "EventCode": "0x0246",
+    "EventName": "dcache.sq_occupancy",
+    "BriefDescription": "Store-queue occupancy",
+    "PublicDescription": "This shows the number of entries currently in store-queue."
+  }, {
+    "EventCode": "0x0247",
+    "EventName": "dcache.stall_exe",
+    "BriefDescription": "D-cache stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted. Stall can be asserted due to bank conflicts, MAF backpressure, miss queue backpressure, purge stalls, and scrub stalls."
+  }, {
+    "EventCode": "0x0248",
+    "EventName": "dcache.stall_bank_conflict",
+    "BriefDescription": "D-cache Bank conflict stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted due to bank conflicts. Note that this is not mutually exclusive with other stall events."
+  }, {
+    "EventCode": "0x0249",
+    "EventName": "dcache.stall_maf",
+    "BriefDescription": "D-cache MAF stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted due to MAF (Missed Address File). Note that this is not mutually exclusive with other stall events."
+  }, {
+    "EventCode": "0x024a",
+    "EventName": "dcache.stall_dtlb_missq",
+    "BriefDescription": "DTLB miss queue stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted due to the DTLB miss queue. The DTLB miss queue holds DTLB misses which need to be sent to TLB for translation. Note that this is not mutually exclusive with other stall events."
+  }, {
+    "EventCode": "0x024b",
+    "EventName": "dcache.stall_purge",
+    "BriefDescription": "D-cache purge stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted due to DTLB purging. Note that this is not mutually exclusive with other stall events."
+  }, {
+    "EventCode": "0x024c",
+    "EventName": "dcache.stall_scrub",
+    "BriefDescription": "D-cache scrub stall",
+    "PublicDescription": "This counts the number of cycles stall is asserted due to scrubbing. Note that this is not mutually exclusive with other stall events."
+  }, {
+    "EventCode": "0x024e",
+    "EventName": "dcache.unaligned_line_crossing",
+    "BriefDescription": "D-cache unaligned cache-line crossings",
+    "PublicDescription": "This counts the number of unaligned accesses which cross cache-lines."
+  }, {
+    "EventCode": "0x0251",
+    "EventName": "dcache.unaligned_load_line_crossing",
+    "BriefDescription": "D-cache unaligned load cache-line crossings",
+    "PublicDescription": "This counts the number of unaligned loads which cross cache-lines."
+  }, {
+    "EventCode": "0x0254",
+    "EventName": "dcache.unaligned_store_line_crossing",
+    "BriefDescription": "D-cache unaligned store cache-line crossings",
+    "PublicDescription": "This counts the number of unaligned stores which cross cache-lines."
+  }, {
+    "EventCode": "0x0256",
+    "EventName": "dcache.vector",
+    "BriefDescription": "D-cache vector accesses",
+    "PublicDescription": "This counts the number of vector accesses received."
+  }, {
+    "EventCode": "0x0257",
+    "EventName": "dcache.vector_line_crossing",
+    "BriefDescription": "D-cache vector cache-line crossings",
+    "PublicDescription": "This counts the number of vector accesses which cross cache-lines."
+  }, {
+    "EventCode": "0x0258",
+    "EventName": "dcache.vector_page_crossing",
+    "BriefDescription": "D-cache vector page crossings",
+    "PublicDescription": "This counts the number of vector accesses which cross pages."
+  }, {
+    "EventCode": "0x0259",
+    "EventName": "dcache.vector_load",
+    "BriefDescription": "D-cache vector loads",
+    "PublicDescription": "This counts the number of vector loads received."
+  }, {
+    "EventCode": "0x025a",
+    "EventName": "dcache.vector_load_line_crossing",
+    "BriefDescription": "D-cache vector load cache-line crossings",
+    "PublicDescription": "This counts the number of vector loads which cross cache-lines."
+  }, {
+    "EventCode": "0x025b",
+    "EventName": "dcache.vector_load_page_crossing",
+    "BriefDescription": "D-cache vector load page crossings",
+    "PublicDescription": "This counts the number of vector loads which cross pages."
+  }, {
+    "EventCode": "0x025c",
+    "EventName": "dcache.vector_store",
+    "BriefDescription": "D-cache vector stores",
+    "PublicDescription": "This counts the number of vector stores received."
+  }, {
+    "EventCode": "0x025d",
+    "EventName": "dcache.vector_store_line_crossing",
+    "BriefDescription": "D-cache vector store cache-line crossings",
+    "PublicDescription": "This counts the number of vector stores which cross cache-lines."
+  }, {
+    "EventCode": "0x025e",
+    "EventName": "dcache.vector_store_page_crossing",
+    "BriefDescription": "D-cache vector store page crossings",
+    "PublicDescription": "This counts the number of vector stores which cross pages."
+  }
+]

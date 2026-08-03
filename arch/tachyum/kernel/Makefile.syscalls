@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0
+
+# Tachyum is LP64-only (no compat/ILP32 ABI), so only the 64-bit table is
+# generated. common,64 are added by scripts/Makefile.asm-headers (64 also
+# covers __ARCH_WANT_NEW_STAT: nr 79/80).
+#
+# We MUST keep the legacy renameat abi selected (reproducing the port's old
+# __ARCH_WANT_RENAMEAT pick): renameat -> nr 38.
+#
+# Do NOT drop it to "modernize" to renameat2 (nr 276) unless the shipped
+# userland is rebuilt first: the pre-built rootfs glibc is compiled against a
+# unistd_64.h that still emits nr 38, so dropping it turns every glibc rename()
+# into -ENOSYS at runtime. Doing so broke the nightly initramfs CI wholesale
+# (posdir rename, ifup ifstate, HPL/MPI) on tag 2607150a; see #497 and the
+# partial revert of commit b76b1c9e76e9.
+#
+# rlimit (getrlimit/setrlimit nr 163/164) stays dropped: glibc already routes
+# those through prlimit64 (nr 261), so no live-ABI consumer was observed.
+syscall_abis_64 += renameat

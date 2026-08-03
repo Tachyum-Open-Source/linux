@@ -74,11 +74,17 @@ quiet_cmd_initfs = GEN     $@
 # 4) Arguments to gen_initramfs.sh changes
 $(obj)/initramfs_data.cpio: $(src)/gen_initramfs.sh $(obj)/gen_init_cpio $(deps_initramfs) FORCE
 	$(call if_changed,initfs)
+ifneq ($(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK),)
+	echo '.asciz "'$$(md5sum $(obj)/initramfs_data.cpio | cut -d " " -f1)'"' > usr/cpio_hash
+endif
 
 endif
 
 $(obj)/initramfs_inc_data: $(cpio-data) FORCE
 	$(call if_changed,$(compress-y))
+ifneq ($(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK),)
+	echo '.asciz "'$$(md5sum $(obj)/initramfs_inc_data | cut -d " " -f1)'"' > usr/incdata_hash
+endif
 
 targets += initramfs_data.cpio initramfs_inc_data
 

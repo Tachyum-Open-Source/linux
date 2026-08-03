@@ -2464,6 +2464,15 @@ static int scribble_alloc(struct raid5_percpu *percpu,
 	void *scribble;
 
 	/*
+	 * to_addr_page() indexes objects as scribble + i * obj_size and
+	 * returns a struct page ** array, so each object must start
+	 * pointer-aligned. The trailing unsigned int region can leave
+	 * obj_size a 4-byte (not 8-byte) multiple; round the per-object
+	 * stride up so every object stays naturally aligned.
+	 */
+	obj_size = round_up(obj_size, sizeof(void *));
+
+	/*
 	 * If here is in raid array suspend context, it is in memalloc noio
 	 * context as well, there is no potential recursive memory reclaim
 	 * I/Os with the GFP_KERNEL flag.

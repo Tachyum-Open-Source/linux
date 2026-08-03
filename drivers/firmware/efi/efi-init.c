@@ -59,7 +59,7 @@ extern __weak const efi_config_table_type_t efi_arch_tables[];
  * x86 defines its own screen_info and uses it even without EFI,
  * everything else can get it from here.
  */
-#if !defined(CONFIG_X86) && (defined(CONFIG_SYSFB) || defined(CONFIG_EFI_EARLYCON))
+#if !defined(CONFIG_X86) && !defined(CONFIG_TACHYUM) && (defined(CONFIG_SYSFB) || defined(CONFIG_EFI_EARLYCON))
 struct screen_info screen_info __section(".data");
 EXPORT_SYMBOL_GPL(screen_info);
 #endif

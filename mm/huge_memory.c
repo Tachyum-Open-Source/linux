@@ -79,7 +79,13 @@ static bool split_underused_thp = true;
 static atomic_t huge_zero_refcount;
 struct folio *huge_zero_folio __read_mostly;
 unsigned long huge_zero_pfn __read_mostly = ~0UL;
+#if defined(CONFIG_TACHYUM_CONTINUOUS_PAGES)
+//TODO: remove before upstream.
+//NOTE: Workaround to enable 'hugepages-2048kB' early at the boot.
+unsigned long huge_anon_orders_always __read_mostly = 0x20;
+#else
 unsigned long huge_anon_orders_always __read_mostly;
+#endif
 unsigned long huge_anon_orders_madvise __read_mostly;
 unsigned long huge_anon_orders_inherit __read_mostly;
 static bool anon_orders_configured __initdata;

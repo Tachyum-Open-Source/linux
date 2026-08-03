@@ -93,7 +93,7 @@ config EFI_ZBOOT
 
 config EFI_ARMSTUB_DTB_LOADER
 	bool "Enable the DTB loader"
-	depends on EFI_GENERIC_STUB && !RISCV && !LOONGARCH
+	depends on EFI_GENERIC_STUB && !RISCV && !LOONGARCH && !TACHYUM
 	default y
 	help
 	  Select this config option to add support for the dtb= command

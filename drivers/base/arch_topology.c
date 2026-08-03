@@ -505,7 +505,7 @@ static void parsing_done_workfn(struct work_struct *work)
 core_initcall(free_raw_capacity);
 #endif
 
-#if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
+#if defined(CONFIG_ARM64) || defined(CONFIG_RISCV) || defined(CONFIG_TACHYUM)
 /*
  * This function returns the logic cpu number of the node.
  * There are basically three kinds of return values:
@@ -860,7 +860,8 @@ __weak int __init parse_acpi_topology(void)
 	return 0;
 }
 
-#if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
+/* TODO: FIXME: Figure out the Tachyum topology function */
+#if defined(CONFIG_ARM64) || defined(CONFIG_RISCV) || defined(CONFIG_TACHYUM)
 void __init init_cpu_topology(void)
 {
 	int cpu, ret;

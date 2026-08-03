@@ -1,0 +1,92 @@
+/*
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ *
+ * Copyright (C) 2021 Tachyum, Inc.
+ *
+ * Common SMP include file
+ */
+
+#include "tachyum.dtsi"
+
+/ {
+	/*
+	 * The IPI block is not memory-mapped: it is reached through the 'ipi'
+	 * instruction, and arch/tachyum/kernel/ipi.c reads the first cell of
+	 * "reg" as the NUMA/IPI node id. That makes "reg" an ID, not an
+	 * address, so the controllers hang off a plain container with
+	 * #address-cells = <1> / #size-cells = <0> - which keeps the unit
+	 * address and "reg" in agreement - rather than off an addressable bus,
+	 * whose children must have a "reg" holding a real bus address.
+	 * IRQCHIP_DECLARE()/of_irq_init() find the node by compatible.
+	 */
+	ipi-controllers {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		ipi-controller@0 {
+			compatible = "tachyum,ipi";
+			#interrupt-cells = <0x01>;
+			reg = <0x00>;
+			interrupt-controller;
+			phandle = <0x8005>;
+			cpus = <&cpu0_intr>; /*, <&cpu1_intr 1>;*/
+		};
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+		timebase-frequency = <50000000>;
+
+		cpu@0 {
+			device_type = "cpu";
+			reg = <0x00>;
+			status = "okay";
+			compatible = "tachyum";
+			tachyum,isa = "tachyum";
+			mmu-type = "tachyum,va57";
+			clock-frequency = <50000000>;
+			phandle = <0x8003>;
+
+			cpu0_intr: interrupt-controller {
+				#interrupt-cells = <0x01>;
+				interrupt-controller;
+				compatible = "tachyum,cpu-intc";
+			};
+		};
+
+/*
+		cpu@1 {
+			device_type = "cpu";
+			reg = <0x01>;
+			status = "okay";
+			compatible = "tachyum";
+			tachyum,isa = "tachyum";
+			mmu-type = "tachyum,va57";
+			clock-frequency = <50000000>;
+			phandle = <0x8001>;
+
+			cpu1_intr: interrupt-controller {
+				#interrupt-cells = <0x01>;
+				interrupt-controller;
+				compatible = "tachyum,cpu-intc";
+			};
+		};
+*/
+
+		cpu-map {
+
+			cluster0 {
+
+				core0 {
+					cpu = <0x8003>;
+				};
+/*
+				core1 {
+					cpu = <0x8001>;
+				};
+*/
+			};
+		};
+	};
+};

@@ -53,6 +53,7 @@
 #define EM_CSKY		252	/* C-SKY */
 #define EM_LOONGARCH	258	/* LoongArch */
 #define EM_FRV		0x5441	/* Fujitsu FR-V */
+#define EM_TACHYUM      261     /* Tachyum */
 
 /*
  * This is an interim value that we will use until the committee comes

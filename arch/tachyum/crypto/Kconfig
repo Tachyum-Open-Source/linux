@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0
+
+menu "Accelerated Cryptographic Algorithms for CPU (Tachyum/Prodigy)"
+
+config CRYPTO_AES_TACHYUM
+	tristate "Ciphers: AES, modes: ECB, CBC, CTR, CTS, XCTR, XTS"
+	select CRYPTO_AES
+	# need to optimize AES for VER2
+	depends on KERNEL_MODE_VPU_VER1
+	help
+	  Block ciphers: AES cipher algorithms (FIPS-197)
+	  Architecture: tachyum
+
+endmenu

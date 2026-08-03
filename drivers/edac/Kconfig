@@ -564,5 +564,18 @@ config EDAC_VERSAL
 	  Support injecting both correctable and uncorrectable errors
 	  for debugging purposes.
 
+config EDAC_TACHYUM
+	tristate "Tachyum platform EDAC driver"
+	depends on EDAC=y
+	depends on TACHYUM=y
+	help
+	  Support for error detection and correction on the Tachyum SoC.
+
+config EDAC_TACHYUM_INJECTOR
+	bool "Tachyum platform EDAC error injector driver"
+	depends on EDAC=y
+	depends on TACHYUM=y
+	help
+	  Inject errors to test EDAC driver on the Tachyum SoC.
 
 endif # EDAC

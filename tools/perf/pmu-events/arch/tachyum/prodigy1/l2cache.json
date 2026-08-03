@@ -1,0 +1,388 @@
+[
+  {
+    "EventCode": "0x0401",
+    "EventName": "l2cache.accesses",
+    "BriefDescription": "Counts l2cache access requests from all agents",
+    "PublicDescription": "Counts l2cache access requests from frontend fetches, dcache loads, dcache stores, Prefetches, main TLB, Coherence traffic(includes hits and misses)"
+  }, {
+    "EventCode": "0x0402",
+    "EventName": "l2cache.access_hits",
+    "BriefDescription": "Counts accesses that hit in l2cache.",
+    "PublicDescription": "Counts accesses that hit in l2cache from frontend, dcache loads, dcache stores, main TLB and coherence traffic."
+  }, {
+    "EventCode": "0x0403",
+    "EventName": "l2cache.access_misses",
+    "BriefDescription": "Counts accesses that miss in l2cache.",
+    "PublicDescription": "Counts accesses that miss in l2cache from frontend, dcache loads, dcache stores, main TLB."
+  }, {
+    "EventCode": "0x0404",
+    "EventName": "l2cache.evicts",
+    "BriefDescription": "Counts all l2cache cache line evicts.",
+    "PublicDescription": "Counts all l2cache cache line evicts(includes clean or dirty valid cachelines)."
+  }, {
+    "EventCode": "0x0405",
+    "EventName": "l2cache.fills_mem",
+    "BriefDescription": "Counts l2cache misses serviced from main memory",
+    "PublicDescription": "Counts l2cache misses that got serviced from main memory."
+  }, {
+    "EventCode": "0x0406",
+    "EventName": "l2cache.fills_l3cache",
+    "BriefDescription": "Counts l2cache misses serviced from L3-cache.",
+    "PublicDescription": "Counts l2cache misses that got serviced from L3-cache"
+  }, {
+    "EventCode": "0x0407",
+    "EventName": "l2cache.evict_dirty",
+    "BriefDescription": "Counts all dirty l2cache lines evicted.",
+    "PublicDescription": "Counts l2cache evictions that were in modified state."
+  }, {
+    "EventCode": "0x0408",
+    "EventName": "l2cache.dc_loads",
+    "BriefDescription": "Counts all l2cache line load requests from dcache.",
+    "PublicDescription": "Counts l2cache access requests from dcache due to demand load or prefetches."
+  }, {
+    "EventCode": "0x0409",
+    "EventName": "l2cache.dc_hit_loads",
+    "BriefDescription": "Counts dcache load access requests which are hit in l2cache.",
+    "PublicDescription": "Counts dcache load access requests which are hit in l2cache.(includes both dcache demand loads and dcache prefetches)"
+  }, {
+    "EventCode": "0x040a",
+    "EventName": "l2cache.dc_miss_loads",
+    "BriefDescription": "Counts dcache load access requests which are miss in l2cache.",
+    "PublicDescription": "Counts dcache load access requests which are miss in l2cache.(includes both dcache demand loads and dcache prefetches)"
+  }, {
+    "EventCode": "0x040b",
+    "EventName": "l2cache.dc_loads_fills_mem",
+    "BriefDescription": "Counts dcache load misses completed from main memory or sys cache",
+    "PublicDescription": "Counts dcache loads(includes demand loads and prefetches) which miss in l2cache and complete from main memory or Sys Cache"
+  }, {
+    "EventCode": "0x040c",
+    "EventName": "l2cache.dc_loads_fills_l3cache",
+    "BriefDescription": "Counts dcache load misses completed from l3cache",
+    "PublicDescription": "Counts dcache loads(includes demand loads and prefetches) which miss in l2cache and complete from l3cache"
+  }, {
+    "EventCode": "0x040d",
+    "EventName": "l2cache.dc_loads_evicts_clean",
+    "BriefDescription": "Counts dcache load misses causing l2cache clean line evictions",
+    "PublicDescription": "Counts dcache load misses causing l2cache clean line evictions"
+  }, {
+    "EventCode": "0x040e",
+    "EventName": "l2cache.dc_loads_evicts_dirty",
+    "BriefDescription": "Counts dcache load misses causing l2cache dirty line evictions",
+    "PublicDescription": "Counts dcache load misses causing l2cache evictions which are in modified state."
+  }, {
+    "EventCode": "0x040f",
+    "EventName": "l2cache.dc_stores",
+    "BriefDescription": "Counts dcache stores access read requests in l2cache requiring cachelines with write permission",
+    "PublicDescription": "Counts dcache stores access requests(includes l2cache miss or hits without write permissions)."
+  }, {
+    "EventCode": "0x0410",
+    "EventName": "l2cache.dc_store_hits",
+    "BriefDescription": "Counts dcache store access requests hit in l2cache in exclusive or modified states.",
+    "PublicDescription": "Counts dcache store access requests hit in l2cache in exclusive or modified states."
+  }, {
+    "EventCode": "0x0411",
+    "EventName": "l2cache.dc_store_miss",
+    "BriefDescription": "Counts dcache store access requests miss in l2cache includes misses or hits without write permissions.",
+    "PublicDescription": "Counts dcache store access requests miss in l2cache includes misses or hits without write permissions."
+  }, {
+    "EventCode": "0x0412",
+    "EventName": "l2cache.dc_stores_fills_mem",
+    "BriefDescription": "Counts dcache store access requests which miss in l2cache and complete from main memory or Sys Cache.",
+    "PublicDescription": "Counts dcache store access requests which miss in l2cache and complete from main memory or Sys Cache"
+  }, {
+    "EventCode": "0x0435",
+    "EventName": "l2cache.dc_stores_fills_l3cache",
+    "BriefDescription": "Counts dcache store misses which miss in l2cache and complete from l3cache.",
+    "PublicDescription": "Counts dcache stores which miss in l2cache and complete from l3cache"
+  }, {
+    "EventCode": "0x0413",
+    "EventName": "l2cache.dc_stores_evicts_clean",
+    "BriefDescription": "Counts dcache store misses causing l2cache clean line evictions",
+    "PublicDescription": "Counts dcache store misses causing l2cache clean line evictions"
+  }, {
+    "EventCode": "0x0414",
+    "EventName": "l2cache.dc_stores_evict_dirty",
+    "BriefDescription": "Counts dcache store read misses causing l2cache dirty line evictions",
+    "PublicDescription": "Counts dcache store misses causing l2cache dirty line evictions"
+  }, {
+    "EventCode": "0x0416",
+    "EventName": "l2cache.tlb_loads",
+    "BriefDescription": "Counts reads from tlb to l2cache.",
+    "PublicDescription": "Counts TLB access requests(includes hits and misses in l2cache)"
+  }, {
+    "EventCode": "0x0417",
+    "EventName": "l2cache.tlb_load_hit",
+    "BriefDescription": "Counts main TLB miss reads which hit in l2cache.",
+    "PublicDescription": "Counts main TLB miss reads which completes with hits in l2cache"
+  }, {
+    "EventCode": "0x0418",
+    "EventName": "l2cache.tlb_load_miss",
+    "BriefDescription": "Counts tlb miss reads to l2cache which are misses in l2cache",
+    "PublicDescription": "Counts main TLB miss reads which completes with misses in l2cache"
+  }, {
+    "EventCode": "0x0419",
+    "EventName": "l2cache.tlb_writes",
+    "BriefDescription": "Counts main TLB write requests to l2cache",
+    "PublicDescription": "Counts main TLB write requests to l2cache(includes hits or misses in TLB)"
+  }, {
+    "EventCode": "0x041a",
+    "EventName": "l2cache.tlb_write_hit",
+    "BriefDescription": "Counts main TLB  write requests which hits in l2cache",
+    "PublicDescription": "Counts main TLB write requests which are hit in l2cache"
+  }, {
+    "EventCode": "0x041b",
+    "EventName": "l2cache.tlb_write_miss",
+    "BriefDescription": "Counts main TLB write requests which miss in l2cache",
+    "PublicDescription": "Counts main TLB write requests which miss in l2cache."
+  }, {
+    "EventCode": "0x041c",
+    "EventName": "l2cache.tlb_fills_mem",
+    "BriefDescription": "Counts main TLB access requests which miss in l2cache and filled from main memory",
+    "PublicDescription": "Counts main TLB access requests which  miss in l2cache and complete from main memory"
+  }, {
+    "EventCode": "0x041d",
+    "EventName": "l2cache.tlb_fills_l3cache",
+    "BriefDescription": "Counts main TLB access requests which miss in l2cache and filled from l3cache",
+    "PublicDescription": "Counts main TLB access requests which  miss in l2cache and complete from l3cache"
+  }, {
+    "EventCode": "0x041e",
+    "EventName": "l2cache.tlb_evicts_clean",
+    "BriefDescription": "Counts main TLB access request misses causing l2cache clean line evictions",
+    "PublicDescription": "Counts main TLB access request misses causing l2cache clean line evictions"
+  }, {
+    "EventCode": "0x041f",
+    "EventName": "l2cache.tlb_evict_dirty",
+    "BriefDescription": "Counts main TLB access request misses causing l2cache dirty line evictions",
+    "PublicDescription": "Counts main TLB access request misses causing l2cache dirty line evictions"
+  }, {
+    "EventCode": "0x0420",
+    "EventName": "l2cache.ic_access",
+    "BriefDescription": "Counts frontend accesses to l2cache",
+    "PublicDescription": "Counts frontend accesses to l2cache(includes misses and hits)"
+  }, {
+    "EventCode": "0x0421",
+    "EventName": "l2cache.ic_hit",
+    "BriefDescription": "Counts frontend miss requests which hit in l2cache.",
+    "PublicDescription": "Counts frontend miss requests which are hits in l2cache"
+  }, {
+    "EventCode": "0x0422",
+    "EventName": "l2cache.ic_miss",
+    "BriefDescription": "Counts frontend miss requests which miss in l2cache.",
+    "PublicDescription": "Counts frontend miss requests which are misses in l2cache"
+  }, {
+    "EventCode": "0x0423",
+    "EventName": "l2cache.ic_fills_mem",
+    "BriefDescription": "Counts frontend access requests which miss in l2cache and complete from main memory or Sys Cache.",
+    "PublicDescription": "Counts frontend access requests which miss in l2cache and complete from main memory or Sys Cache"
+  }, {
+    "EventCode": "0x0424",
+    "EventName": "l2cache.ic_fills_l3cache",
+    "BriefDescription": "Counts frontend access requests which miss in l2cache and complete from l3cache.",
+    "PublicDescription": "Counts frontend access requests which miss in l2cache and complete from l3cache."
+  }, {
+    "EventCode": "0x0425",
+    "EventName": "l2cache.ic_evicts_clean",
+    "BriefDescription": "Counts frontend access request misses causing l2cache clean line evictions",
+    "PublicDescription": "Counts frontend access request misses causing l2cache clean line evictions"
+  }, {
+    "EventCode": "0x0426",
+    "EventName": "l2cache.ic_evict_dirty",
+    "BriefDescription": "Counts frontend access request misses causing l2cache dirty line evictions",
+    "PublicDescription": "Counts frontend access request misses causing l2cache dirty line evictions"
+  }, {
+    "EventCode": "0x0427",
+    "EventName": "l2cache.dc_prefetches",
+    "BriefDescription": "Counts Dcache prefetch requests to l2cache.",
+    "PublicDescription": "Counts l2cache access requests from dcache due to hardware prefetcher or software prefetches."
+  }, {
+    "EventCode": "0x0428",
+    "EventName": "l2cache.dc_prefetch_hits",
+    "BriefDescription": "Counts Dcache prefetch requests which hit in l2cache",
+    "PublicDescription": "Counts Dcache prefetch access request hits in l2cache."
+  }, {
+    "EventCode": "0x0429",
+    "EventName": "l2cache.dc_prefetch_misses",
+    "BriefDescription": "counts dc initiated prefetche misses in l2cache",
+    "PublicDescription": "DC prefetch access misses from l2cache."
+  }, {
+    "EventCode": "0x042a",
+    "EventName": "l2cache.read_ahead_prefetch",
+    "BriefDescription": "Counts prefetch requests generated by l2cache prefetch engine.",
+    "PublicDescription": "Counts prefetch requests generated by l2cache prefetch engine."
+  }, {
+    "EventCode": "0x042b",
+    "EventName": "l2cache.read_ahead_prefetchw",
+    "BriefDescription": "Counts prefetch requests generated by l2cache prefetch engine for write.",
+    "PublicDescription": "Counts prefetch requests generated by l2cache prefetch engine for write."
+  }, {
+    "EventCode": "0x042c",
+    "EventName": "l2cache.read_ahead_prefetchconflict",
+    "BriefDescription": "Counts prefetch requests generated by l2cache prefetch engine that are dropped.",
+    "PublicDescription": "Counts prefetch requests generated by l2cache prefetch engine that are dropped due to conflict."
+  }, {
+    "EventCode": "0x042d",
+    "EventName": "l2cache.read_ahead_prefetchmisses",
+    "BriefDescription": "Counts prefetch requests generated by l2cache prefetch engine which miss in l2cache.",
+    "PublicDescription": "Counts prefetch requests generated by l2cache prefetch engine which miss in l2cache."
+  }, {
+    "EventCode": "0x042e",
+    "EventName": "l2cache.dc_evicts",
+    "BriefDescription": "Counts dcache eviction data to l2cache",
+    "PublicDescription": "Counts dcache evictions to l2cache(includes voluntary from dcache or requested by l2cache)."
+  }, {
+    "EventCode": "0x042f",
+    "EventName": "l2cache.dc_evicts_ic",
+    "BriefDescription": "Counts dcache eviction data to l2cache due to frontend request",
+    "PublicDescription": "Counts dcache eviction data to l2cache due to sharing of line in frontend and dcache."
+  }, {
+    "EventCode": "0x0430",
+    "EventName": "l2cache.dc_evicts_tlb",
+    "BriefDescription": "Counts dcache eviction data to l2cache due to main TLB request",
+    "PublicDescription": "Counts dcache eviction data to l2cache due to sharing of line in main TLB and dcache."
+  }, {
+    "EventCode": "0x0431",
+    "EventName": "l2cache.dc_evicts_l2",
+    "BriefDescription": "Counts dcache eviction data to l2cache due to l2cache self evicts",
+    "PublicDescription": "Counts dcache evictions to l2cache due to l2cache self evicts."
+  }, {
+    "EventCode": "0x0432",
+    "EventName": "l2cache.dc_evicts_voluntary",
+    "BriefDescription": "Counts dcache eviction data to l2cache due to dcache voluntary evicts",
+    "PublicDescription": "Counts dcache evictions to l2cache due to dcache voluntary evicts."
+  }, {
+    "EventCode": "0x0433",
+    "EventName": "l2cache.dc_evicts_coherence",
+    "BriefDescription": "Counts dcache eviction data to l2cache due to SOC coherence traffic",
+    "PublicDescription": "Coherent request from another agent in SOC causes Dcache to evict its dirty data  to l2cache."
+  }, {
+    "EventCode": "0x0436",
+    "EventName": "l2cache.getr",
+    "BriefDescription": "Counts getr req's. issued by l2cache",
+    "PublicDescription": "Counts Number of GETR requests generated by l2cache."
+  }, {
+    "EventCode": "0x0437",
+    "EventName": "l2cache.getw",
+    "BriefDescription": "Counts getw req's. issued from l2cache",
+    "PublicDescription": "Counts Number of GETW requests generated by l2cache."
+  }, {
+    "EventCode": "0x0438",
+    "EventName": "l2cache.geta",
+    "BriefDescription": "Counts geta req's. issued from l2cache",
+    "PublicDescription": "Counts Number of GETA requests generated by l2cache."
+  }, {
+    "EventCode": "0x0439",
+    "EventName": "l2cache.mesh_evict",
+    "BriefDescription": "Counts evict req's. issued from l2cache on mesh0 channel",
+    "PublicDescription": "Counts Number of EVICT requests generated by l2cache."
+  }, {
+    "EventCode": "0x0440",
+    "EventName": "l2cache.ucr",
+    "BriefDescription": "Counts Non cacheable read requests issued by l2cache.",
+    "PublicDescription": "Counts Number of Non Cacheable read requests generated by l2cache."
+  }, {
+    "EventCode": "0x0441",
+    "EventName": "l2cache.ucw",
+    "BriefDescription": "Counts non cacheable write requests. issued from l2cache on mesh0 channel.",
+    "PublicDescription": "Counts Number of Non Cacheable write requests generated by l2cache."
+  }, {
+    "EventCode": "0x0442",
+    "EventName": "l2cache.fwd",
+    "BriefDescription": "Counts FWD messages received by l2cache on RSP1 channel",
+    "PublicDescription": "Counts Number of FWD messages received by l2cache on RSP1 channel."
+  }, {
+    "EventCode": "0x0443",
+    "EventName": "l2cache.fwdi",
+    "BriefDescription": "Counts FWDi messages received at l2cache on RSP1 channel",
+    "PublicDescription": "Counts Number of FWDi messages received by l2cache on RSP1 channel."
+  }, {
+    "EventCode": "0x0444",
+    "EventName": "l2cache.inv",
+    "BriefDescription": "Counts RSP1 channel inv received at l2cache",
+    "PublicDescription": "Counts Number of INV requests received by l2cache on RSP1 channel."
+  }, {
+    "EventCode": "0x0445",
+    "EventName": "l2cache.invo",
+    "BriefDescription": "Counts RSP1 channel invo messages received at l2cache",
+    "PublicDescription": "Counts  Number of INVO requests received by l2cache on RSP1 channel."
+  }, {
+    "EventCode": "0x0446",
+    "EventName": "l2cache.invm",
+    "BriefDescription": "Counts RSP1 channel invm messages received at l2cache",
+    "PublicDescription": "Counts  Number of INVM requests received by l2cache on RSP1 channel."
+  }, {
+    "EventCode": "0x0447",
+    "EventName": "l2cache.nc",
+    "BriefDescription": "Counts noncacheable xactns issued by l2cache",
+    "PublicDescription": "Counts Non Cacheable read and write requests generated by l2cache to both memory and control address space."
+  }, {
+    "EventCode": "0x045f",
+    "EventName": "l2cache.ncr_io",
+    "BriefDescription": "Counts noncacheable read xactns to io address space",
+    "PublicDescription": "Counts Non Cacheable read requests generated by l2cache to io address space."
+  }, {
+    "EventCode": "0x0448",
+    "EventName": "l2cache.ncr_mem",
+    "BriefDescription": "Counts ncr xactns to mem issued by l2cache",
+    "PublicDescription": "Counts non-cacheable reads issued by l2cache to main memory address space."
+  }, {
+    "EventCode": "0x0449",
+    "EventName": "l2cache.ncw_io",
+    "BriefDescription": "Counts non-cacheable write xactns to io address space",
+    "PublicDescription": "Counts non-cacheable writes issued by l2cache to IO address space."
+  }, {
+    "EventCode": "0x044a",
+    "EventName": "l2cache.ncw_mem",
+    "BriefDescription": "Counts non-cacheable writes to memory address space issued by l2cache",
+    "PublicDescription": "Counts non-cacheable writes issued by l2cache to main memory address space."
+  }, {
+    "EventCode": "0x044b",
+    "EventName": "l2cache.dc_l2_stalls",
+    "BriefDescription": "Counts cycles of dc asserted stalls to l2cache",
+    "PublicDescription": "Counts DC asserted Stall cycle to l2cache interface, prevents l2cache from sending Evict requests."
+  }, {
+    "EventCode": "0x044c",
+    "EventName": "l2cache.l2_dc_stalls",
+    "BriefDescription": "Counts cycles of l2cache asserted stalls to dc",
+    "PublicDescription": "Counts L2 asserted Stall cycles to Dcache Fetch interface due to queue full situations."
+  }, {
+    "EventCode": "0x044d",
+    "EventName": "l2cache.l2_ic_stalls",
+    "BriefDescription": "Counts cycles of l2cache asserted stalls to frontend",
+    "PublicDescription": "Counts L2 asserted Stall cycles to frontend Fetch interface due to queue full situations."
+  }, {
+    "EventCode": "0x044e",
+    "EventName": "l2cache.l2_tlb_stalls",
+    "BriefDescription": "Counts cycles of l2cache asserted stalls to tlb",
+    "PublicDescription": "Counts l2cache asserted Stall cycle to TLB interface due to TLB request queue being full."
+  }, {
+    "EventCode": "0x044f",
+    "EventName": "l2cache.l2_dcevict_stalls",
+    "BriefDescription": "Counts cycles of l2cache dcache evict interface asserted stalls",
+    "PublicDescription": "Counts l2cache pipeline Issue Stalls due to dcache Ack delay in completing l2cache evict request."
+  }, {
+    "EventCode": "0x0450",
+    "EventName": "l2cache.l2_miss_stalls",
+    "BriefDescription": "counts cycles of l2cache misses related stalls",
+    "PublicDescription": "Counts Number of Stall Cycles due to l2cache MAF being full."
+  }, {
+    "EventCode": "0x0456",
+    "EventName": "l2cache.l2_single_req_issued",
+    "BriefDescription": "Counts number of issue opportunities where single request issued per cycle in l2cache pipeline",
+    "PublicDescription": "Counts those l2cache pipeline issue cycles where only one read or write request could be issued."
+  }, {
+    "EventCode": "0x0457",
+    "EventName": "l2cache.l2_two_req_issued",
+    "BriefDescription": "Counts number of issue opportunities where two requests issued per cycle in l2cache pipeline",
+    "PublicDescription": "Counts number of instances when two requests issued per cycle into l2cache pipeline."
+  }, {
+    "EventCode": "0x0458",
+    "EventName": "l2cache.l2_triple_req_issued",
+    "BriefDescription": "Counts number of issue opportunities where three requests issued per cycle in l2cache pipeline",
+    "PublicDescription": "Counts number of instances when three requests issued per cycle into l2cache pipeline."
+  }, {
+    "EventCode": "0x0459",
+    "EventName": "l2cache.l2_quad_req_issued",
+    "BriefDescription": "Counts number of issue cycle opportunities where four requests issued per cycle in l2cache pipeline",
+    "PublicDescription": "Counts number of instances when four requests issued per cycle into l2cache pipeline."
+  }
+]

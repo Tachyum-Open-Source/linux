@@ -227,6 +227,33 @@ unsigned int yield_mod_cnt, nr_abort;
 	"bnez " INJECT_ASM_REG ", 222b\n\t"			\
 	"333:\n\t"
 
+#elif defined(__tachyum__)
+
+#define RSEQ_INJECT_INPUT \
+	, [loop_cnt_1]"m"(loop_cnt[1]) \
+	, [loop_cnt_2]"m"(loop_cnt[2]) \
+	, [loop_cnt_3]"m"(loop_cnt[3]) \
+	, [loop_cnt_4]"m"(loop_cnt[4]) \
+	, [loop_cnt_5]"m"(loop_cnt[5]) \
+	, [loop_cnt_6]"m"(loop_cnt[6])
+
+/* T4 (r6); distinct from the rseq temporaries r2-r5. */
+#define INJECT_ASM_REG	"r6"
+
+#define RSEQ_INJECT_CLOBBER \
+	, INJECT_ASM_REG
+
+/* 8-byte-aligned branch targets, as required by the ISA. */
+#define RSEQ_INJECT_ASM(n)					\
+	"ldw " INJECT_ASM_REG ", %[loop_cnt_" #n "]\n\t"	\
+	"beq " INJECT_ASM_REG ", 0, 333f\n\t"			\
+	".align 3\n\t"						\
+	"222:\n\t"						\
+	"add  " INJECT_ASM_REG "," INJECT_ASM_REG ", -1\n\t"	\
+	"bne " INJECT_ASM_REG ", 0, 222b\n\t"			\
+	".align 3\n\t"						\
+	"333:\n\t"
+
 
 #else
 #error unsupported target

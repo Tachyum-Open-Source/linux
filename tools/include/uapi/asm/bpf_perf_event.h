@@ -8,6 +8,8 @@
 #include "../../arch/riscv/include/uapi/asm/bpf_perf_event.h"
 #elif defined(__loongarch__)
 #include "../../arch/loongarch/include/uapi/asm/bpf_perf_event.h"
+#elif defined(__tachyum__)
+#include "../../arch/tachyum/include/uapi/asm/bpf_perf_event.h"
 #else
 #include <uapi/asm-generic/bpf_perf_event.h>
 #endif

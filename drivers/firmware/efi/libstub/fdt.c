@@ -30,10 +30,14 @@ static void fdt_update_cell_size(void *fdt)
 static efi_status_t update_fdt(void *orig_fdt, unsigned long orig_fdt_size,
 			       void *fdt, int new_fdt_size, char *cmdline_ptr)
 {
+#if defined(CONFIG_TACHYUM)
+	int node, status;
+#else
 	int node, num_rsv;
 	int status;
 	u32 fdt_val32;
 	u64 fdt_val64;
+#endif
 
 	/* Do some checks on provided FDT, if it exists: */
 	if (orig_fdt) {
@@ -50,6 +54,23 @@ static efi_status_t update_fdt(void *orig_fdt, unsigned long orig_fdt_size,
 			return EFI_LOAD_ERROR;
 		}
 	}
+
+#if defined(CONFIG_TACHYUM)
+	fdt = orig_fdt;
+
+	if (cmdline_ptr != NULL && strlen(cmdline_ptr) > 0) {
+		node = fdt_subnode_offset(fdt, 0, "chosen");
+		if (node < 0) {
+			efi_err("chosen node not located\n");
+			goto fdt_set_fail;
+		}
+
+		status = fdt_setprop(fdt, node, "bootargs", cmdline_ptr, strlen(cmdline_ptr) + 1);
+		if (status)
+			goto fdt_set_fail;
+	}
+
+#else
 
 	if (orig_fdt) {
 		status = fdt_open_into(orig_fdt, fdt, new_fdt_size);
@@ -134,7 +155,7 @@ static efi_status_t update_fdt(void *orig_fdt, unsigned long orig_fdt_size,
 
 	/* Shrink the FDT back to its minimum size: */
 	fdt_pack(fdt);
-
+#endif
 	return EFI_SUCCESS;
 
 fdt_set_fail:
@@ -241,6 +262,30 @@ efi_status_t allocate_new_fdt_and_exit_boot(void *handle,
 		}
 	}
 
+#if defined(CONFIG_TACHYUM)
+	/* Try load DTB from comandline 'dtb=' */
+	status = efi_load_dtb(image, &fdt_addr, &fdt_size);
+	if (status != EFI_SUCCESS && status != EFI_NOT_READY) {
+		efi_err("Failed to load device tree!\n");
+		goto fail;
+	}
+
+	if (fdt_addr) {
+		efi_info("Using DTB from command line\n");
+	} else {
+		// TODO: temporary solution, should be removed
+		fdt_addr = TACHYUM_QEMU_FDT_ADDR;
+
+		if(fdt_check_header((void *)fdt_addr)) {
+			efi_err("Invalid FDT header!\n");
+			goto fail;
+		}
+
+		// get FDT size
+		fdt_size = fdt_totalsize(fdt_addr);
+		efi_info("Load generated DTB from Qemu (0x%lX, %d Bytes)\n", fdt_addr, (unsigned int) fdt_size);
+	}
+#else
 	/*
 	 * Unauthenticated device tree data is a security hazard, so ignore
 	 * 'dtb=' unless UEFI Secure Boot is disabled.  We assume that secure
@@ -268,16 +313,23 @@ efi_status_t allocate_new_fdt_and_exit_boot(void *handle,
 			efi_info("Using DTB from configuration table\n");
 	}
 
+#endif
+
 	if (!fdt_addr)
 		efi_info("Generating empty DTB\n");
 
 	efi_info("Exiting boot services...\n");
 
+#if defined(CONFIG_TACHYUM)
+	// TODO: temporary solution for the QEMU demo, should be removed
+	*new_fdt_addr = 0x200000;
+#else
 	status = efi_allocate_pages(MAX_FDT_SIZE, new_fdt_addr, ULONG_MAX);
 	if (status != EFI_SUCCESS) {
 		efi_err("Unable to allocate memory for new device tree.\n");
 		goto fail;
 	}
+#endif
 
 	status = update_fdt((void *)fdt_addr, fdt_size,
 			    (void *)*new_fdt_addr, MAX_FDT_SIZE, cmdline_ptr);
@@ -289,7 +341,19 @@ efi_status_t allocate_new_fdt_and_exit_boot(void *handle,
 
 	priv.new_fdt_addr = (void *)*new_fdt_addr;
 
+	efi_info("New FDT addr: 0x%lX\n", *new_fdt_addr);
+
+#if defined(CONFIG_TACHYUM)
+	/*
+	 * TODO: the QEMU demo enters the kernel with firmware still resident and
+	 * relies on efi_novamap (set in check_platform_features(), tachyum-stub.c)
+	 * to skip the SetVirtualAddressMap() call below. status still holds
+	 * EFI_SUCCESS from update_fdt(). This must be replaced with a real
+	 * efi_exit_boot_services() call before EFI boot is productized.
+	 */
+#else
 	status = efi_exit_boot_services(handle, &priv, exit_boot_func);
+#endif
 
 	if (status == EFI_SUCCESS) {
 		efi_set_virtual_address_map_t *svam;
@@ -347,12 +411,18 @@ efi_status_t efi_boot_kernel(void *handle, efi_loaded_image_t *image,
 	unsigned long fdt_addr;
 	efi_status_t status;
 
+	efi_info("Kernel entry addr: 0x%lX\n", kernel_addr);
+
 	status = allocate_new_fdt_and_exit_boot(handle, image, &fdt_addr,
 						cmdline_ptr);
 	if (status != EFI_SUCCESS) {
 		efi_err("Failed to update FDT and exit boot services\n");
 		return status;
 	}
+
+#if defined(CONFIG_TACHYUM)
+	fdt_addr = TACHYUM_QEMU_FDT_ADDR;
+#endif
 
 	if (IS_ENABLED(CONFIG_ARM))
 		efi_handle_post_ebs_state();

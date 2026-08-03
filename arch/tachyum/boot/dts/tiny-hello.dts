@@ -1,0 +1,22 @@
+/*
+ * SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+ *
+ * Copyright (C) 2021 Tachyum, Inc.
+ *
+ * Device tree for tiny kernel hello poweroff initramfs
+ */
+
+/dts-v1/;
+
+#include "tachyum-up.dtsi"
+
+#ifndef TACHYUM_MEM_SIZE
+#define TACHYUM_MEM_SIZE 0x400000
+#endif
+
+/ {
+	memory@JOIN(TACHYUM_MEM_BASE, lx) {
+		device_type = "memory";
+		reg = <U32HI(TACHYUM_MEM_BASE) U32LO(TACHYUM_MEM_BASE) U32HI(TACHYUM_MEM_SIZE) U32LO(TACHYUM_MEM_SIZE)>;
+	};
+};

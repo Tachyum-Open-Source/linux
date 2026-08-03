@@ -7754,7 +7754,11 @@ again:
 	return size;
 }
 
+#ifdef CONFIG_TACHYUM
+u64 perf_sw_get_page_size(struct perf_event *event, unsigned long addr)
+#else
 static u64 perf_get_page_size(unsigned long addr)
+#endif
 {
 	struct mm_struct *mm;
 	unsigned long flags;
@@ -7785,6 +7789,19 @@ static u64 perf_get_page_size(unsigned long addr)
 	return size;
 }
 
+#ifdef CONFIG_TACHYUM
+/*
+ * Arch-overridable page-size hook.  arch/tachyum overrides this to consult the
+ * PMU (the ipu_fetch unit fills code_page_size from a hardware register, so the
+ * software page-table walk is skipped for it); the __weak default just calls
+ * the software walker above.
+ */
+__weak u64 perf_get_page_size(struct perf_event *event, unsigned long addr)
+{
+	return perf_sw_get_page_size(event, addr);
+}
+
+#endif
 static struct perf_callchain_entry __empty_callchain = { .nr = 0, };
 
 struct perf_callchain_entry *
@@ -7964,12 +7981,20 @@ void perf_prepare_sample(struct perf_sample_data *data,
 	 * but the value will not dump to the userspace.
 	 */
 	if (filtered_sample_type & PERF_SAMPLE_DATA_PAGE_SIZE) {
+#ifdef CONFIG_TACHYUM
+		data->data_page_size = perf_get_page_size(event, data->addr);
+#else
 		data->data_page_size = perf_get_page_size(data->addr);
+#endif
 		data->sample_flags |= PERF_SAMPLE_DATA_PAGE_SIZE;
 	}
 
 	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
+#ifdef CONFIG_TACHYUM
+		data->code_page_size = perf_get_page_size(event, data->ip);
+#else
 		data->code_page_size = perf_get_page_size(data->ip);
+#endif
 		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
 	}
 

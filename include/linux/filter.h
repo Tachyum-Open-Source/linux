@@ -644,8 +644,12 @@ struct sock_fprog_kern {
 	struct sock_filter	*filter;
 };
 
+#ifdef __tachyum__
+#define BPF_IMAGE_ALIGNMENT 16
+#else
 /* Some arches need doubleword alignment for their instructions and/or data */
 #define BPF_IMAGE_ALIGNMENT 8
+#endif
 
 struct bpf_binary_header {
 	u32 size;

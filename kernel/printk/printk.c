@@ -1357,10 +1357,14 @@ static size_t print_syslog(unsigned int level, char *buf)
 
 static size_t print_time(u64 ts, char *buf)
 {
+#ifdef CONFIG_TACHYUM_PRINTK_ICNT_STAMP
+	return sprintf(buf, "[%016llx]", ts);
+#else
 	unsigned long rem_nsec = do_div(ts, 1000000000);
 
 	return sprintf(buf, "[%5lu.%06lu]",
 		       (unsigned long)ts, rem_nsec / 1000);
+#endif
 }
 
 #ifdef CONFIG_PRINTK_CALLER
@@ -2315,7 +2319,11 @@ int vprintk_store(int facility, int level,
 	r.info->facility = facility;
 	r.info->level = level & 7;
 	r.info->flags = flags & 0x1f;
+#if IS_BUILTIN(CONFIG_TACHYUM_PRINTK_ICNT_STAMP)
+	r.info->ts_nsec = csr_read(kinst);
+#else
 	r.info->ts_nsec = ts_nsec;
+#endif
 	r.info->caller_id = caller_id;
 	if (dev_info)
 		memcpy(&r.info->dev_info, dev_info, sizeof(r.info->dev_info));

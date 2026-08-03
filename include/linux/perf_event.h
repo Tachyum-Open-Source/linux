@@ -1916,6 +1916,12 @@ extern void arch_perf_update_userpage(struct perf_event *event,
 				      struct perf_event_mmap_page *userpg,
 				      u64 now);
 
+#ifdef CONFIG_TACHYUM
+/* Page size handling: arch-overridable hook, see arch/tachyum/events/core.c */
+u64 perf_sw_get_page_size(struct perf_event *event, unsigned long addr);
+u64 perf_get_page_size(struct perf_event *event, unsigned long addr);
+
+#endif
 /*
  * Snapshot branch stack on software events.
  *

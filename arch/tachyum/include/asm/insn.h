@@ -1,0 +1,882 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/*
+ * Copyright (C) 2020 Tachyum.
+ */
+#ifndef __TACHYUM_ASM_INSN_H
+#define __TACHYUM_ASM_INSN_H
+
+#include <linux/types.h>
+#include <linux/sizes.h>
+
+/* Tachyum instructions are always 32 bits. */
+#define TACHYUM_INSN_SIZE               4
+
+#define TO_SIGNED(val, width)	((((val) + (1UL << (width))) & ((1UL << ((width) + 1)) - 1)) - (1UL << (width)))
+#define TO_SHIFT(width)		(1ULL << (width))
+#define TO_MASK(width)		(TO_SHIFT(width) - 1)
+#define EXTR(val, width, pos)	(((val) >> (pos)) & (TO_MASK(width)))
+#define DEPS(val, width, pos)	(((val) & (TO_MASK(width))) << (pos))
+#define EXTR_DEPS(val, e_width, e_pos, d_width, d_pos)	DEPS(EXTR(val, e_width, e_pos), d_width, d_pos)
+
+/* Registers */
+#define ENC_GET_RD(insn)	(((insn) >> 18) & 0x1f)
+#define ENC_SET_RD(regno)	(((regno) & 0x1f) << 18)
+#define ENC_GET_RA(insn)	(((insn) >> 13) & 0x1f)
+#define ENC_SET_RA(regno)	(((regno) & 0x1f) << 13)
+#define ENC_GET_RB(insn)	(((insn) >> 8) & 0x1f)
+#define ENC_SET_RB(regno)	(((regno) & 0x1f) << 8)
+
+/* Main / Xtende opcodes taken from ISA */
+#define XOPC_PFX0__MASK		(GENMASK(31, 23))
+#define XOPC_PFX0		(0x08000000)
+
+#define MOPC_JSR__MASK		(GENMASK(31, 25))
+#define MOPC_JSR		(0x52000000)
+
+#define MOPC_JSRR__MASK		(GENMASK(31, 23) | GENMASK(20, 18))
+#define MOPC_JSRR		(0x48800000)
+
+#define MOPC_JMP__MASK		(GENMASK(31, 26))
+#define MOPC_JMP		(0x54000000)
+
+#define MOPC_RET__MASK		(GENMASK(31, 23) | GENMASK(12, 10))
+#define MOPC_RET		(0x48000000)
+
+/* PC relative LD/ST group */
+#define MOPC_LD1PC__MASK	(GENMASK(31, 23))
+#define MOPC_LD1PC		(0x11000000)
+
+#define MOPC_LD2PC__MASK	(GENMASK(31, 23) | GENMASK(0, 0))
+#define MOPC_LD2PC		(0x14000001)
+
+#define MOPC_LD4PC__MASK	(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_LD4PC		(0x16000001)
+
+#define MOPC_LD8PC__MASK	(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_LD8PC		(0x17000003)
+
+#define MOPC_ST1PC__MASK	(GENMASK(31, 23))
+#define MOPC_ST1PC		(0x19000000)
+
+#define MOPC_ST2PC__MASK	(GENMASK(31, 23) | GENMASK(0, 0))
+#define MOPC_ST2PC		(0x1c000001)
+
+#define MOPC_ST4PC__MASK	(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_ST4PC		(0x1e000001)
+
+#define MOPC_ST8PC__MASK	(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_ST8PC		(0x1f000003)
+
+/* Register LD/ST group */
+#define MOPC_LD1__MASK		(GENMASK(31, 23))
+#define MOPC_LD1		(0x10000000)
+#define XOPC_LD1__MASK		XOPC_PFX0__MASK
+#define XOPC_LD1		XOPC_PFX0
+
+#define MOPC_LD2__MASK		(GENMASK(31, 23) | GENMASK(0, 0))
+#define MOPC_LD2		(0x14000000)
+#define XOPC_LD2__MASK		XOPC_PFX0__MASK
+#define XOPC_LD2		XOPC_PFX0
+
+#define MOPC_LD4__MASK		(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_LD4		(0x16000000)
+#define XOPC_LD4__MASK		XOPC_PFX0__MASK
+#define XOPC_LD4		XOPC_PFX0
+
+#define MOPC_LD8__MASK		(GENMASK(31, 23) | GENMASK(2, 0))
+#define MOPC_LD8		(0x17000000)
+#define XOPC_LD8__MASK		XOPC_PFX0__MASK
+#define XOPC_LD8		XOPC_PFX0
+
+#define MOPC_ST1__MASK		(GENMASK(31, 23))
+#define MOPC_ST1		(0x18000000)
+#define XOPC_ST1__MASK		XOPC_PFX0__MASK
+#define XOPC_ST1		XOPC_PFX0
+
+#define MOPC_ST2__MASK		(GENMASK(31, 23) | GENMASK(0, 0))
+#define MOPC_ST2		(0x1c000000)
+#define XOPC_ST2__MASK		XOPC_PFX0__MASK
+#define XOPC_ST2		XOPC_PFX0
+
+#define MOPC_ST4__MASK		(GENMASK(31, 23) | GENMASK(1, 0))
+#define MOPC_ST4		(0x1e000000)
+#define XOPC_ST4__MASK		XOPC_PFX0__MASK
+#define XOPC_ST4		XOPC_PFX0
+
+#define MOPC_ST8__MASK		(GENMASK(31, 23) | GENMASK(2, 0))
+#define MOPC_ST8		(0x1f000000)
+#define XOPC_ST8__MASK		XOPC_PFX0__MASK
+#define XOPC_ST8		XOPC_PFX0
+
+/*
+ * Unaligned narrow load/store (isa-gen ldu2/ldu4/ldu8, stu2/stu4/stu8 -- the
+ * lduh/lduw/ldul, stuh/stuw/stul mnemonics; alignment: 1, so any byte alignment
+ * is accepted). These share the LD1/ST1 byte-access encoding for the main word
+ * (byte-granular MEMOFS1 offset, no scaling) and select the access width with a
+ * fixed XIMM prefix word (isa-gen XIMM_RSV13/14/15). The wide signed offset is
+ * split like every other X-form: high bits (MEMOFS1_XOPC) into the prefix,
+ * low 13 bits (MEMOFS1_MOPC) into the main word. Ground-truth encodings
+ * (tachyum-as): "lduh r3,[r4+13]" -> 0e800000 100c800d.
+ */
+#define XPFX_LDU_STU_H__MASK	XOPC_PFX0__MASK
+#define XPFX_LDU_STU_H		(0x0e800000)
+#define XPFX_LDU_STU_W__MASK	XOPC_PFX0__MASK
+#define XPFX_LDU_STU_W		(0x0f000000)
+#define XPFX_LDU_STU_L__MASK	XOPC_PFX0__MASK
+#define XPFX_LDU_STU_L		(0x0f800000)
+
+/*
+ * Load-locked / store-conditional (SIMPLE atomics path, asm/atomic.h).
+ *   lld{a}{w,l}  RD, [RA]        RD = loaded value; 'a' = acquire-load
+ *   st{r}c{w,l}  RD, [RA], RB    RD = store-failed flag; 'r' = release-store
+ * The ISA masks pin only the opcode bits ([26:23] | [7:0] = 0x078000ff);
+ * bits [31:27] are don't-care, so do not mask them.
+ */
+#define MOPC_LLDW__MASK		(0x078000FF)
+#define MOPC_LLDW		(0x0280002c)
+#define MOPC_LLDAW__MASK	(0x078000FF)
+#define MOPC_LLDAW		(0x0280006c)
+#define MOPC_LLDL__MASK		(0x078000FF)
+#define MOPC_LLDL		(0x0280003c)
+#define MOPC_LLDAL__MASK	(0x078000FF)
+#define MOPC_LLDAL		(0x0280007c)
+
+#define MOPC_STCW__MASK		(0x078000FF)
+#define MOPC_STCW		(0x0280002d)
+#define MOPC_STRCW__MASK	(0x078000FF)
+#define MOPC_STRCW		(0x028000ad)
+#define MOPC_STCL__MASK		(0x078000FF)
+#define MOPC_STCL		(0x0280003d)
+#define MOPC_STRCL__MASK	(0x078000FF)
+#define MOPC_STRCL		(0x028000bd)
+
+/* Addi */
+#define MOPC_ADD_I_L__MASK	(GENMASK(31, 23))
+#define MOPC_ADD_I_L		(0x31800000)
+#define XOPC_ADD_I_L__MASK	XOPC_PFX0__MASK
+#define XOPC_ADD_I_L		XOPC_PFX0
+
+#define MOPC_ADD_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_ADD_I_W		(0x31000000)
+#define XOPC_ADD_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_ADD_I_W		XOPC_PFX0
+
+
+
+#define MOPC_ADD_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ADD_L		(0x00000048)
+
+#define MOPC_ADD_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ADD_W		(0x00000040)
+
+
+#define MOPC_SUB_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SUB_L		(0x00000059)
+
+#define MOPC_SUB_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SUB_W		(0x00000051)
+
+
+
+
+#define MOPC_AND_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_AND_L		(0x00000038)
+
+#define MOPC_AND_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_AND_W		(0x00000030)
+
+#define MOPC_AND_I__MASK	(GENMASK(31, 23))
+#define MOPC_AND_I		(0x3d800000)
+#define XOPC_AND_I__MASK	XOPC_PFX0__MASK
+#define XOPC_AND_I		XOPC_PFX0
+
+#define MOPC_AND_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_AND_I_W		(0x20000000)
+#define XOPC_AND_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_AND_I_W		XOPC_PFX0
+
+
+#define MOPC_OR_L__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_OR_L		(0x0000003a)
+
+#define MOPC_OR_W__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_OR_W		(0x00000032)
+
+#define MOPC_OR_I__MASK		(GENMASK(31, 23))
+#define MOPC_OR_I		(0x3e000000)
+#define XOPC_OR_I__MASK		XOPC_PFX0__MASK
+#define XOPC_OR_I		XOPC_PFX0
+
+#define MOPC_OR_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_OR_I_W		(0x20800000)
+#define XOPC_OR_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_OR_I_W		XOPC_PFX0
+
+
+#define MOPC_XOR_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_XOR_L		(0x0000003c)
+
+#define MOPC_XOR_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_XOR_W		(0x00000034)
+
+#define MOPC_XOR_I__MASK	(GENMASK(31, 23))
+#define MOPC_XOR_I		(0x3e800000)
+#define XOPC_XOR_I__MASK	XOPC_PFX0__MASK
+#define XOPC_XOR_I		XOPC_PFX0
+
+#define MOPC_XOR_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_XOR_I_W		(0x21000000)
+#define XOPC_XOR_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_XOR_I_W		XOPC_PFX0
+
+
+#if 0
+#define MOPC_ANN_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ANN_L		(0x00000039)
+
+#define MOPC_ORN_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ORN_L		(0x0000003b)
+
+#define MOPC_XRN_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_XRN_L		(0x0000003d)
+#endif
+
+
+#define MOPC_DIVU_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVU_L		(0x000000a8)
+
+#define MOPC_DIVU_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVU_W		(0x000000a9)
+
+#define MOPC_DIVU_I_L__MASK	(GENMASK(31, 23))
+#define MOPC_DIVU_I_L		(0x2a000000)
+
+#define MOPC_DIVU_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_DIVU_I_W		(0x2a800000)
+
+
+
+
+
+#define MOPC_DIVS_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVS_L		(0x000000aa)
+
+#define MOPC_DIVS_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVS_W		(0x000000ab)
+
+#define MOPC_DIVS_I_L__MASK	(GENMASK(31, 23))
+#define MOPC_DIVS_I_L		(0x2b000000)
+
+#define MOPC_DIVS_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_DIVS_I_W		(0x2b800000)
+
+/*
+ * "Quiet" (Z) divides do not trap on a zero divisor: DIVZ yields 0 and MODZ
+ * yields the dividend, matching the BPF contract (X/0=0, X%0=X). Mirrors the
+ * MODZ* encodings below (plain opcode | 0x03000000).
+ */
+#define MOPC_DIVZU_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVZU_L		(0x030000a8)
+
+#define MOPC_DIVZU_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVZU_W		(0x030000a9)
+
+#define MOPC_DIVZS_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVZS_L		(0x030000aa)
+
+#define MOPC_DIVZS_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_DIVZS_W		(0x030000ab)
+
+
+
+
+
+#define MOPC_MUL_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MUL_L		(0x00000098)
+
+#define MOPC_MUL_I_L__MASK	(GENMASK(31, 23))
+#define MOPC_MUL_I_L		(0x2c000000)
+#define XOPC_MUL_I_L__MASK	XOPC_PFX0__MASK
+#define XOPC_MUL_I_L		XOPC_PFX0
+
+#define MOPC_MUL_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MUL_W		(0x00000090)
+
+#define MOPC_MUL_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_MUL_I_W		(0x2c800000)
+#define XOPC_MUL_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_MUL_I_W		XOPC_PFX0
+
+// with zero exception
+#define MOPC_MODU_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODU_L		(0x000000ac)
+
+#define MOPC_MODU_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODU_W		(0x000000ad)
+
+// without zero exception
+#define MOPC_MODZU_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODZU_L		(0x030000ac)
+
+#define MOPC_MODZU_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODZU_W		(0x030000ad)
+
+
+// with zero exception
+#define MOPC_MODS_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODS_L		(0x000000ae)
+
+#define MOPC_MODS_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODS_W		(0x000000af)
+
+// without zero exception
+#define MOPC_MODZS_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODZS_L		(0x030000ae)
+
+#define MOPC_MODZS_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MODZS_W		(0x030000af)
+
+
+
+
+#define MOPC_RSUB_I_L__MASK	(GENMASK(31, 23))
+#define MOPC_RSUB_I_L		(0x36800000)
+#define XOPC_RSUB_I_L__MASK	XOPC_PFX0__MASK
+#define XOPC_RSUB_I_L		XOPC_PFX0
+
+#define MOPC_RSUB_I_W__MASK	(GENMASK(31, 23))
+#define MOPC_RSUB_I_W		(0x36000000)
+#define XOPC_RSUB_I_W__MASK	XOPC_PFX0__MASK
+#define XOPC_RSUB_I_W		XOPC_PFX0
+
+/* Conditionals */
+#define MOPC_BEQ_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BEQ_RR		(0x58000000)
+#define XOPC_BEQ_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BEQ_RR		XOPC_PFX0
+
+#define MOPC_BEQ_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BEQ_WW		(0x5a000000)
+#define XOPC_BEQ_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BEQ_WW		XOPC_PFX0
+
+#define MOPC_BEQ_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BEQ_RI		(0x60000000)
+#define XOPC_BEQ_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BEQ_RI		XOPC_PFX0
+
+#define MOPC_BEQ_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BEQ_WI		(0x70000000)
+#define XOPC_BEQ_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BEQ_WI		XOPC_PFX0
+
+#define MOPC_BNE_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BNE_RR		(0x58400000)
+#define XOPC_BNE_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BNE_RR		XOPC_PFX0
+
+#define MOPC_BNE_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BNE_WW		(0x5a400000)
+#define XOPC_BNE_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BNE_WW		XOPC_PFX0
+
+#define MOPC_BNE_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BNE_RI		(0x62000000)
+#define XOPC_BNE_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BNE_RI		XOPC_PFX0
+
+#define MOPC_BNE_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BNE_WI		(0x72000000)
+#define XOPC_BNE_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BNE_WI		XOPC_PFX0
+
+#define MOPC_BLT_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BLT_RR		(0x58800000)
+#define XOPC_BLT_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BLT_RR		XOPC_PFX0
+
+#define MOPC_BLT_WW__MASK 	(GENMASK(31, 22))
+#define MOPC_BLT_WW		(0x5a800000)
+#define XOPC_BLT_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BLT_WW		XOPC_PFX0
+
+#define MOPC_BLT_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BLT_RI		(0x64000000)
+#define XOPC_BLT_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BLT_RI		XOPC_PFX0
+
+#define MOPC_BLT_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BLT_WI		(0x74000000)
+#define XOPC_BLT_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BLT_WI		XOPC_PFX0
+
+#define MOPC_BGE_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BGE_RR		(0x58c00000)
+#define XOPC_BGE_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BGE_RR		XOPC_PFX0
+
+#define MOPC_BGE_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BGE_WW		(0x5ac00000)
+#define XOPC_BGE_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BGE_WW		XOPC_PFX0
+
+#define MOPC_BGE_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BGE_RI		(0x66000000)
+#define XOPC_BGE_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BGE_RI		XOPC_PFX0
+
+#define MOPC_BGE_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BGE_WI		(0x76000000)
+#define XOPC_BGE_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BGE_WI		XOPC_PFX0
+
+#define MOPC_BLO_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BLO_RR		(0x59000000)
+#define XOPC_BLO_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BLO_RR		XOPC_PFX0
+
+#define MOPC_BLO_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BLO_WW		(0x5b000000)
+#define XOPC_BLO_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BLO_WW		XOPC_PFX0
+
+#define MOPC_BLO_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BLO_RI		(0x68000000)
+#define XOPC_BLO_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BLO_RI		XOPC_PFX0
+
+#define MOPC_BLO_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BLO_WI		(0x78000000)
+#define XOPC_BLO_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BLO_WI		XOPC_PFX0
+
+#define MOPC_BHS_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BHS_RR		(0x59400000)
+#define XOPC_BHS_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BHS_RR		XOPC_PFX0
+
+#define MOPC_BHS_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BHS_WW		(0x5b400000)
+#define XOPC_BHS_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BHS_WW		XOPC_PFX0
+
+#define MOPC_BHS_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BHS_RI		(0x6a000000)
+#define XOPC_BHS_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BHS_RI		XOPC_PFX0
+
+#define MOPC_BHS_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BHS_WI		(0x7a000000)
+#define XOPC_BHS_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BHS_WI		XOPC_PFX0
+
+#define MOPC_BAN_RR__MASK	(GENMASK(31, 22))
+#define MOPC_BAN_RR		(0x59c00000)
+#define XOPC_BAN_RR__MASK	XOPC_PFX0__MASK
+#define XOPC_BAN_RR		XOPC_PFX0
+
+#define MOPC_BAN_WW__MASK	(GENMASK(31, 22))
+#define MOPC_BAN_WW		(0x5bc00000)
+#define XOPC_BAN_WW__MASK	XOPC_PFX0__MASK
+#define XOPC_BAN_WW		XOPC_PFX0
+
+#define MOPC_BAN_RI__MASK	(GENMASK(31, 25))
+#define MOPC_BAN_RI		(0x6e000000)
+#define XOPC_BAN_RI__MASK	XOPC_PFX0__MASK
+#define XOPC_BAN_RI		XOPC_PFX0
+
+#define MOPC_BAN_WI__MASK	(GENMASK(31, 25))
+#define MOPC_BAN_WI		(0x7e000000)
+#define XOPC_BAN_WI__MASK	XOPC_PFX0__MASK
+#define XOPC_BAN_WI		XOPC_PFX0
+
+/* ALU */
+#define MOPC_SHR_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SHR_L		(0x000000b1)
+
+#define MOPC_SHR_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SHR_W		(0x000000b5)
+
+#define MOPC_SHR_4I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SHR_4I		(0x02000ec0)
+
+#define MOPC_SHR_I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SHR_I		(0x02000ac0)
+
+#define MOPC_SHL_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SHL_L		(0x000000b0)
+
+#define MOPC_SHL_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SHL_W		(0x000000b4)
+
+#define MOPC_SHL_4I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SHL_4I		(0x02000fc0)
+
+#define MOPC_SHL_I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SHL_I		(0x02000bc0)
+
+#define MOPC_SAR_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SAR_L		(0x000000b3)
+
+#define MOPC_SAR_W__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SAR_W		(0x000000b7)
+
+#define MOPC_SAR_4I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SAR_4I		(0x020010c0)
+
+#define MOPC_SAR_I__MASK	(GENMASK(31, 23) | GENMASK(12, 6))
+#define MOPC_SAR_I		(0x02000cc0)
+
+/* others */
+#define MOPC_NOP__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_NOP		(0x00000001)
+
+#define MOPC_EBREAK__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_EBREAK		(0x00000002)
+
+#define MOPC_ILLOP__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ILLOP		(0x00000000)
+
+#define MOPC_LI__MASK		(GENMASK(31, 23))
+#define MOPC_LI			(0x38000000)
+#define XOPC_LI__MASK		XOPC_PFX0__MASK
+#define XOPC_LI			XOPC_PFX0
+
+#define MOPC_LU32I__MASK	(GENMASK(31, 23))
+#define MOPC_LU32I		(0x39000000)
+#define XOPC_LU32I__MASK	XOPC_PFX0__MASK
+#define XOPC_LU32I		XOPC_PFX0
+
+#define MOPC_LA__MASK		(GENMASK(31, 23))
+#define MOPC_LA			(0x39800000)
+#define XOPC_LA__MASK		XOPC_PFX0__MASK
+#define XOPC_LA			XOPC_PFX0
+
+#define MOPC_MOV__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_MOV 		(0x00000010)
+
+#define MOPC_OR_L__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_OR_L 		(0x0000003a)
+
+#define MOPC_AND_L__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_AND_L 		(0x00000038)
+
+#define MOPC_BSWAP8__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_BSWAP8 		(0x000000e3)
+
+#define MOPC_BSWAP4__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_BSWAP4 		(0x000000e2)
+
+#define MOPC_BSWAP2__MASK	(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_BSWAP2 		(0x000000e1)
+
+
+#define MOPC_SXB__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SXB		(0x0000001d)
+
+#define MOPC_SXH__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SXH		(0x0000001e)
+
+#define MOPC_SXW__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_SXW		(0x0000001f)
+
+#define MOPC_ZXW__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ZXW		(0x0000001b)
+
+#define MOPC_ZXH__MASK		(GENMASK(31, 23) | GENMASK(7, 0))
+#define MOPC_ZXH		(0x0000001a)
+
+static inline s64 ofs_pgrel(uintptr_t dst, uintptr_t src, const unsigned int bytes_per_jmp)
+{
+	const unsigned int jumps_per_page = SZ_4K / bytes_per_jmp;
+
+	return -((dst / bytes_per_jmp / jumps_per_page) -
+		(src / bytes_per_jmp / jumps_per_page));
+}
+
+static inline u32 ofs_in_page(uintptr_t dst, const unsigned int bytes_per_jmp)
+{
+	const unsigned int jumps_per_page = SZ_4K / bytes_per_jmp;
+
+	return (dst / bytes_per_jmp) % jumps_per_page;
+}
+
+#define OFS_PCREL1_MOPC_17_17__MASK		(GENMASK(17, 17))
+#define OFS_PCREL1_MOPC_17_17__WIDTH		(1)
+#define OFS_PCREL1_MOPC_17_17__POS		(17)
+
+#define OFS_PCREL1_MOPC_16_12__MASK		(GENMASK(16, 12))
+#define OFS_PCREL1_MOPC_16_12__WIDTH		(5)
+#define OFS_PCREL1_MOPC_16_12__POS		(12)
+
+#define OFS_PCREL1_MOPC_11_0__MASK		(GENMASK(11, 0))
+#define OFS_PCREL1_MOPC_11_0__WIDTH		(12)
+#define OFS_PCREL1_MOPC_11_0__POS		(0)
+
+#define OFS_PCREL1_XOPC_17_0__MASK		(GENMASK(17, 0))
+#define OFS_PCREL1_XOPC_17_0__WIDTH		(18)
+#define OFS_PCREL1_XOPC_17_0__POS		(0)
+
+#define OFS_PCREL1_MOPC(pg_rel, in_pg_abs) \
+	(EXTR_DEPS(pg_rel, 1, 5, OFS_PCREL1_MOPC_17_17__WIDTH, OFS_PCREL1_MOPC_17_17__POS) | \
+	 EXTR_DEPS(pg_rel, 5, 0, OFS_PCREL1_MOPC_16_12__WIDTH, OFS_PCREL1_MOPC_16_12__POS)) | \
+	(EXTR_DEPS(in_pg_abs, 12, 0, OFS_PCREL1_MOPC_11_0__WIDTH, OFS_PCREL1_MOPC_11_0__POS))
+
+#define OFS_PCREL1X_MOPC(pg_rel, in_pg_abs) \
+	(EXTR_DEPS(pg_rel, 1, 23, OFS_PCREL1_MOPC_17_17__WIDTH, OFS_PCREL1_MOPC_17_17__POS) | \
+	 EXTR_DEPS(pg_rel, 5, 0, OFS_PCREL1_MOPC_16_12__WIDTH, OFS_PCREL1_MOPC_16_12__POS)) | \
+	(EXTR_DEPS(in_pg_abs, 12, 0, OFS_PCREL1_MOPC_11_0__WIDTH, OFS_PCREL1_MOPC_11_0__POS))
+
+#define OFS_PCREL1X_XOPC(pg_rel) \
+	(EXTR_DEPS(pg_rel, 18, 5, OFS_PCREL1_XOPC_17_0__WIDTH, OFS_PCREL1_XOPC_17_0__POS))
+
+
+	
+
+#define OFS_SIMM18_MOPC_17_0__MASK		(GENMASK(17, 0))
+#define OFS_SIMM18_MOPC_17_0__WIDTH		(18)
+#define OFS_SIMM18_MOPC_17_0__POS		(0)
+#define OFS_SIMM18_MOPC(simm)			(DEPS(simm, OFS_SIMM18_MOPC_17_0__WIDTH, OFS_SIMM18_MOPC_17_0__POS))
+
+#define OFS_SIMM18_XOPC_22_0__MASK		(GENMASK(22, 0))
+#define OFS_SIMM18_XOPC_22_0__WIDTH		(23)
+#define OFS_SIMM18_XOPC_22_0__POS		(0)
+#define OFS_SIMM18_XOPC(simm)			(DEPS(((simm) >> (OFS_SIMM18_MOPC_17_0__WIDTH)), OFS_SIMM18_XOPC_22_0__WIDTH, OFS_SIMM18_XOPC_22_0__POS))
+
+
+#define OFS_MEMOFS8_MOPC_12_3__MASK		(GENMASK(12, 3))
+#define OFS_MEMOFS8_MOPC_12_3__WIDTH		(10)
+#define OFS_MEMOFS8_MOPC_12_3__POS		(3)
+#define OFS_MEMOFS8_MOPC(ofs)			(DEPS(((ofs) >> 3), OFS_MEMOFS8_MOPC_12_3__WIDTH, OFS_MEMOFS8_MOPC_12_3__POS))
+
+#define OFS_MEMOFS8_XOPC_22_0__MASK		(GENMASK(23, 0))
+#define OFS_MEMOFS8_XOPC_22_0__WIDTH		(23)
+#define OFS_MEMOFS8_XOPC_22_0__POS		(0)
+#define OFS_MEMOFS8_XOPC(ofs)			(DEPS(((ofs) >> (3 + OFS_MEMOFS8_MOPC_12_3__WIDTH)), OFS_MEMOFS8_XOPC_22_0__WIDTH, OFS_MEMOFS8_XOPC_22_0__POS))
+
+
+#define OFS_MEMOFS4_MOPC_12_2__MASK		(GENMASK(12, 2))
+#define OFS_MEMOFS4_MOPC_12_2__WIDTH		(11)
+#define OFS_MEMOFS4_MOPC_12_2__POS		(2)
+#define OFS_MEMOFS4_MOPC(ofs)			(DEPS(((ofs) >> 2), OFS_MEMOFS4_MOPC_12_2__WIDTH, OFS_MEMOFS4_MOPC_12_2__POS))
+
+#define OFS_MEMOFS4_XOPC_22_0__MASK		(GENMASK(23, 0))
+#define OFS_MEMOFS4_XOPC_22_0__WIDTH		(23)
+#define OFS_MEMOFS4_XOPC_22_0__POS		(0)
+#define OFS_MEMOFS4_XOPC(ofs)			(DEPS(((ofs) >> (2 + OFS_MEMOFS4_MOPC_12_2__WIDTH)), OFS_MEMOFS4_XOPC_22_0__WIDTH, OFS_MEMOFS4_XOPC_22_0__POS))
+
+
+#define OFS_MEMOFS2_MOPC_12_1__MASK		(GENMASK(12, 1))
+#define OFS_MEMOFS2_MOPC_12_1__WIDTH		(12)
+#define OFS_MEMOFS2_MOPC_12_1__POS		(1)
+#define OFS_MEMOFS2_MOPC(ofs)			(DEPS(((ofs) >> 1), OFS_MEMOFS2_MOPC_12_1__WIDTH, OFS_MEMOFS2_MOPC_12_1__POS))
+
+#define OFS_MEMOFS2_XOPC_22_0__MASK		(GENMASK(23, 0))
+#define OFS_MEMOFS2_XOPC_22_0__WIDTH		(23)
+#define OFS_MEMOFS2_XOPC_22_0__POS		(0)
+#define OFS_MEMOFS2_XOPC(ofs)			(DEPS(((ofs) >> (1 + OFS_MEMOFS2_MOPC_12_1__WIDTH)), OFS_MEMOFS2_XOPC_22_0__WIDTH, OFS_MEMOFS2_XOPC_22_0__POS))
+
+
+#define OFS_MEMOFS1_MOPC_12_0__MASK		(GENMASK(12, 0))
+#define OFS_MEMOFS1_MOPC_12_0__WIDTH		(13)
+#define OFS_MEMOFS1_MOPC_12_0__POS		(0)
+#define OFS_MEMOFS1_MOPC(ofs)			(DEPS((ofs), OFS_MEMOFS1_MOPC_12_0__WIDTH, OFS_MEMOFS1_MOPC_12_0__POS))
+
+#define OFS_MEMOFS1_XOPC_22_0__MASK		(GENMASK(23, 0))
+#define OFS_MEMOFS1_XOPC_22_0__WIDTH		(23)
+#define OFS_MEMOFS1_XOPC_22_0__POS		(0)
+#define OFS_MEMOFS1_XOPC(ofs)			(DEPS(((ofs) >> (OFS_MEMOFS1_MOPC_12_0__WIDTH)), OFS_MEMOFS1_XOPC_22_0__WIDTH, OFS_MEMOFS1_XOPC_22_0__POS))
+
+
+#define OFS_ALUSIMM_MOPC_12_0__MASK		(GENMASK(12, 0))
+#define OFS_ALUSIMM_MOPC_12_0__WIDTH		(13)
+#define OFS_ALUSIMM_MOPC_12_0__POS		(0)
+#define OFS_ALUSIMM_MOPC(simm)			(DEPS(simm, OFS_ALUSIMM_MOPC_12_0__WIDTH, OFS_ALUSIMM_MOPC_12_0__POS))
+
+#define IN_RANGE_ALUSIMM_MOPC(simm)		(((simm) < (s64)TO_MASK(OFS_ALUSIMM_MOPC_12_0__WIDTH - 1)) && ((simm) > -(s64)(TO_SHIFT(OFS_ALUSIMM_MOPC_12_0__WIDTH - 1))))
+
+#define OFS_ALUSIMM_XOPC_22_0__WIDTH		(23)
+#define OFS_ALUSIMM_XOPC_22_0__POS		(0)
+#define OFS_ALUSIMM_XOPC_22_0__MASK		(GENMASK(22, 0))
+#define OFS_ALUSIMM_XOPC(simm)			(DEPS(((simm) >> OFS_ALUSIMM_MOPC_12_0__WIDTH), OFS_ALUSIMM_XOPC_22_0__WIDTH, OFS_ALUSIMM_XOPC_22_0__POS))
+
+
+
+#define OFS_CBRSIM5_MOPC_12_8__WIDTH		(5)
+#define OFS_CBRSIM5_MOPC_12_8__POS		(8)
+#define OFS_CBRSIM5_MOPC_12_8__MASK		(GENMASK(12, 8))
+#define OFS_CBRSIM5_MOPC(simm)			(DEPS(simm, OFS_CBRSIM5_MOPC_12_8__WIDTH, OFS_CBRSIM5_MOPC_12_8__POS))
+
+
+
+#define OFS_CBRSIM_XOPC_22_9__WIDTH		(14)
+#define OFS_CBRSIM_XOPC_22_9__POS		(9)
+#define OFS_CBRSIM_XOPC_22_9__MASK		(GENMASK(22, 9))
+
+#define OFS_CBRSIM_MOPC_12_8__WIDTH		(5)
+#define OFS_CBRSIM_MOPC_12_8__POS		(8)
+#define OFS_CBRSIM_MOPC_12_8__MASK		(GENMASK(12, 8))
+#define OFS_CBRSIM_MOPC_23_22__WIDTH		(2)
+#define OFS_CBRSIM_MOPC_23_22__POS		(22)
+#define OFS_CBRSIM_MOPC_23_22__MASK		(GENMASK(23, 22))
+#define OFS_CBRSIM_MOPC_24_24__WIDTH		(1)
+#define OFS_CBRSIM_MOPC_24_24__POS		(24)
+#define OFS_CBRSIM_MOPC_24_24__MASK		(GENMASK(24, 24))
+// TODO: <= 
+#define IN_RANGE_CBRSIM8_MOPC(simm)		(((simm) < (s64)TO_MASK(7)) && ((simm) > -(s64)TO_SHIFT(7)))
+#define IN_RANGE_CBRSIM22_MOPC(simm)		(((simm) < (s64)TO_MASK(21)) && ((simm) > -(s64)TO_SHIFT(21)))
+
+#define IN_RANGE_CBRUIM8_MOPC(uimm)		((uimm) < (u64)TO_MASK(8))
+#define IN_RANGE_CBRUIM22_MOPC(uimm)		((uimm) < (u64)TO_MASK(22))
+
+#define OFS_CBRSIM8_MOPC(simm)			(DEPS((simm), OFS_CBRSIM_MOPC_12_8__WIDTH, OFS_CBRSIM_MOPC_12_8__POS) | \
+						 DEPS((simm) >> (OFS_CBRSIM_MOPC_12_8__WIDTH), OFS_CBRSIM_MOPC_23_22__WIDTH, OFS_CBRSIM_MOPC_23_22__POS) | \
+						 DEPS((simm) >> (OFS_CBRSIM_MOPC_12_8__WIDTH + OFS_CBRSIM_MOPC_23_22__WIDTH), OFS_CBRSIM_MOPC_24_24__WIDTH, OFS_CBRSIM_MOPC_24_24__POS))
+
+#define OFS_CBRSIM22_MOPC(simm)			(DEPS((simm), OFS_CBRSIM_MOPC_12_8__WIDTH, OFS_CBRSIM_MOPC_12_8__POS) | \
+						 DEPS((simm) >> (OFS_CBRSIM_MOPC_12_8__WIDTH), OFS_CBRSIM_MOPC_23_22__WIDTH, OFS_CBRSIM_MOPC_23_22__POS) | \
+						 DEPS((simm) >> (OFS_CBRSIM_MOPC_12_8__WIDTH + OFS_CBRSIM_MOPC_23_22__WIDTH + OFS_CBRSIM_XOPC_22_9__WIDTH), OFS_CBRSIM_MOPC_24_24__WIDTH, OFS_CBRSIM_MOPC_24_24__POS))
+
+#define OFS_CBRSIM22_XOPC(simm)			DEPS((simm) >> (OFS_CBRSIM_MOPC_12_8__WIDTH + OFS_CBRSIM_MOPC_23_22__WIDTH), OFS_CBRSIM_XOPC_22_9__WIDTH, OFS_CBRSIM_XOPC_22_9__POS)
+
+
+#define OFS_CBROFS_PGREL_XOPC_8_0__WIDTH	(9)
+#define OFS_CBROFS_PGREL_XOPC_8_0__POS		(0)
+#define OFS_CBROFS_PGREL_XOPC_8_0__MASK		(GENMASK(8, 0))
+
+#define OFS_CBROFS_INPAGE_MOPC_7_0__WIDTH	(8)
+#define OFS_CBROFS_INPAGE_MOPC_7_0__POS		(0)
+#define OFS_CBROFS_INPAGE_MOPC_7_0__MASK	(GENMASK(7, 0))
+
+#define OFS_CBROFS_INPAGE_MOPC_18_18__WIDTH	(1)
+#define OFS_CBROFS_INPAGE_MOPC_18_18__POS	(18)
+#define OFS_CBROFS_INPAGE_MOPC_18_18__MASK	(GENMASK(18, 18))
+
+#define OFS_CBROFS_PGREL_MOPC_20_19__WIDTH	(2)
+#define OFS_CBROFS_PGREL_MOPC_20_19__POS	(19)
+#define OFS_CBROFS_PGREL_MOPC_20_19__MASK	(GENMASK(20, 19))
+
+#define OFS_CBROFS_PGREL_MOPC_21_21__WIDTH	(1)
+#define OFS_CBROFS_PGREL_MOPC_21_21__POS	(21)
+#define OFS_CBROFS_PGREL_MOPC_21_21__MASK	(GENMASK(21, 21))
+
+#define OFS_CBROFS_INPAGE_MOPC(in_page)		(DEPS((in_page), OFS_CBROFS_INPAGE_MOPC_7_0__WIDTH, OFS_CBROFS_INPAGE_MOPC_7_0__POS) | \
+						 DEPS(((in_page) >> (OFS_CBROFS_INPAGE_MOPC_7_0__WIDTH)), OFS_CBROFS_INPAGE_MOPC_18_18__WIDTH, OFS_CBROFS_INPAGE_MOPC_18_18__POS))
+
+
+#define OFS_CBROFS_PGREL3_MOPC(pgrel)		(DEPS((pgrel), OFS_CBROFS_PGREL_MOPC_20_19__WIDTH, OFS_CBROFS_PGREL_MOPC_20_19__POS) | \
+						 DEPS(((pgrel) >> (OFS_CBROFS_PGREL_MOPC_20_19__WIDTH)), OFS_CBROFS_PGREL_MOPC_21_21__WIDTH, OFS_CBROFS_PGREL_MOPC_21_21__POS))
+
+#define OFS_CBROFS_PGREL12_MOPC(pgrel)		(DEPS((pgrel), OFS_CBROFS_PGREL_MOPC_20_19__WIDTH, OFS_CBROFS_PGREL_MOPC_20_19__POS) | \
+						 DEPS(((pgrel) >> (OFS_CBROFS_PGREL_MOPC_20_19__WIDTH + OFS_CBROFS_PGREL_XOPC_8_0__WIDTH)), OFS_CBROFS_PGREL_MOPC_21_21__WIDTH, OFS_CBROFS_PGREL_MOPC_21_21__POS))
+
+#define OFS_CBROFS_PGREL12_XOPC(pgrel)		(DEPS(((pgrel) >> (OFS_CBROFS_PGREL_MOPC_20_19__WIDTH)), OFS_CBROFS_PGREL_XOPC_8_0__WIDTH, OFS_CBROFS_PGREL_XOPC_8_0__POS))
+
+
+
+#define OFS_SH8_MOPC_5_0__WIDTH			(6)
+#define OFS_SH8_MOPC_5_0__POS			(0)
+#define OFS_SH8_MOPC_5_0__MASK			(GENMASK(5, 0))
+#define OFS_SH8_MOPC(shift)				(DEPS(shift, OFS_SH8_MOPC_5_0__WIDTH, OFS_SH8_MOPC_5_0__POS))
+
+
+#define OFS_SH4_MOPC_4_0__WIDTH			(5)
+#define OFS_SH4_MOPC_4_0__POS			(0)
+#define OFS_SH4_MOPC_4_0__MASK			(GENMASK(4, 0))
+#define OFS_SH4_MOPC(shift)				(DEPS(shift, OFS_SH4_MOPC_4_0__WIDTH, OFS_SH4_MOPC_4_0__POS))
+
+
+#define OFS_SHLI4_MOPC_5_0__WIDTH		(6)
+#define OFS_SHLI4_MOPC_5_0__POS			(0)
+#define OFS_SHLI4_MOPC_5_0__MASK		(GENMASK(5, 0))
+#define OFS_SHLI4_MOPC(shift)			(DEPS(shift, OFS_SHLI4_MOPC_5_0__WIDTH, OFS_SHLI4_MOPC_5_0__POS))
+
+
+
+
+#define OFS_ALU_UIMM_MOPC_12_0__WIDTH 		(13)
+#define OFS_ALU_UIMM_MOPC_12_0__POS 		(0)
+#define OFS_ALU_UIMM_MOPC_12_0__MASK 		(GENMASK(12, 0))
+#define OFS_ALU_UIMM_MOPC(uimm) 		(DEPS(uimm, OFS_ALU_UIMM_MOPC_12_0__WIDTH, OFS_ALU_UIMM_MOPC_12_0__POS))
+
+#define IN_RANGE_ALUUIMM_MOPC(uimm)		((uimm) <= (u64)TO_MASK(OFS_ALU_UIMM_MOPC_12_0__WIDTH - 1))
+
+
+
+#define OFS_JMP_INPAGE_8_0__WIDTH		(9)
+#define OFS_JMP_INPAGE_8_0__POS			(0)
+#define OFS_JMP_INPAGE_8_0__MASK 		(GENMASK(9, 0))
+#define OFS_JMP_INPAGE(inpage)			(DEPS(inpage, OFS_JMP_INPAGE_8_0__WIDTH, OFS_JMP_INPAGE_8_0__POS))
+
+
+#define OFS_JMP_PGREL_25_9__WIDTH		(17)
+#define OFS_JMP_PGREL_25_9__POS			(9)
+#define OFS_JMP_PGREL_25_9__MASK 		(GENMASK(25, 9))
+#define OFS_JMP_PGREL(pgrel)			(DEPS(pgrel, OFS_JMP_PGREL_25_9__WIDTH, OFS_JMP_PGREL_25_9__POS))
+
+
+#define OFS_SIMM13X_XOPC_22_0__WIDTH		(23)
+#define OFS_SIMM13X_XOPC_22_0__POS		(0)
+#define OFS_SIMM13X_XOPC_22_0__MASK		(GENMASK(22, 0))
+
+#define OFS_SIMM13X_MOPC_17_13__WIDTH		(5)
+#define OFS_SIMM13X_MOPC_17_13__POS		(13)
+#define OFS_SIMM13X_MOPC_17_13__MASK		(GENMASK(17, 13))
+
+#define OFS_SIMM13X_MOPC_7_0__WIDTH		(8)
+#define OFS_SIMM13X_MOPC_7_0__POS		(0)
+#define OFS_SIMM13X_MOPC_7_0__MASK		(GENMASK(7, 0))
+
+
+#define OFS_SIMM13X_36_XOPC(simm)		(DEPS(((simm) >> (OFS_SIMM13X_MOPC_17_13__WIDTH + OFS_SIMM13X_MOPC_7_0__WIDTH)), OFS_SIMM13X_XOPC_22_0__WIDTH, OFS_SIMM13X_XOPC_22_0__POS))
+#define OFS_SIMM13X_36_MOPC(simm)		(DEPS((simm), OFS_SIMM13X_MOPC_7_0__WIDTH, OFS_SIMM13X_MOPC_7_0__POS) | \
+						 DEPS(((simm) >> (OFS_SIMM13X_MOPC_7_0__WIDTH)), OFS_SIMM13X_MOPC_17_13__WIDTH, OFS_SIMM13X_MOPC_17_13__POS))
+#define OFS_SIMM13X_13_MOPC(simm)		(DEPS((simm), OFS_SIMM13X_MOPC_7_0__WIDTH, OFS_SIMM13X_MOPC_7_0__POS) | \
+						 DEPS(((simm) >> (OFS_SIMM13X_MOPC_7_0__WIDTH)), OFS_SIMM13X_MOPC_17_13__WIDTH, OFS_SIMM13X_MOPC_17_13__POS))
+
+
+
+/* utils */
+#define MATCH_MOPC(mopc, mask, code32)	(((code32) & (mask)) == ((mopc) & (mask)))
+#define IS_MOPC(mopc_name, code32)	MATCH_MOPC(mopc_name, mopc_name##__MASK, code32)
+#define MAKE_INSN(mopc_name, value)	(((mopc_name) & (mopc_name##__MASK)) | ((value) & (~mopc_name##__MASK)))
+#define MAKE_XINSN(xopc_name, value)	(((xopc_name) & (xopc_name##__MASK)) | ((value) & (~xopc_name##__MASK)))
+
+/* Fields */
+#define ENCMOPC_ABS1_8_0_WIDTH		(8)
+#define ENCMOPC_ABS1_8_0_MASK		GENMASK(7, 0)
+#define ENCMOPC_ABS2_19_18_WIDTH	(1)
+#define ENCMOPC_ABS2_19_18_MASK		GENMASK(18, 18)
+#define ENCMOPC_PGREL1_21_19_WIDTH	(2)
+#define ENCMOPC_PGREL1_21_19_MASK	GENMASK(20, 19)
+#define ENCMOPC_S_22_21_WIDTH		(1)
+#define ENCMOPC_S_22_21_MASK		GENMASK(21, 21)
+
+#define ENCMOPC_IMM_25_24_WIDTH		(1)
+#define ENCMOPC_IMM_25_24_MASK		GENMASK(24, 24)
+#define ENCMOPC_IMM_24_22_WIDTH		(2)
+#define ENCMOPC_IMM_24_22_MASK		GENMASK(23, 22)
+#define ENCMOPC_IMM_13_8_WIDTH		(5)
+#define ENCMOPC_IMM_13_8_MASK		GENMASK(12, 8)
+
+#define ENCXOPC_ABS1_8_0_WIDTH		(8)
+#define ENCXOPC_ABS1_8_0_MASK		GENMASK(7, 0)
+#define ENCXOPC_ABS3_19_18_WIDTH	(1)
+#define ENCXOPC_ABS3_19_18_MASK		GENMASK(18, 18)
+#define ENCXOPC_PGREL1_21_19_WIDTH	(2)
+#define ENCXOPC_PGREL1_21_19_MASK	GENMASK(20, 19)
+#define ENCXOPC_S_22_21_WIDTH		(1)
+#define ENCXOPC_S_22_21_MASK		GENMASK(21, 21)
+#define ENCXOPC_XPGREL2_9_0_WIDTH	(9)
+#define ENCXOPC_XPGREL2_9_0_MASK	GENMASK(8, 0)
+
+#define ENCXOPC_IMM_25_24_WIDTH		(1)
+#define ENCXOPC_IMM_25_24_MASK		GENMASK(24, 24)
+#define ENCXOPC_IMM_24_22_WIDTH		(2)
+#define ENCXOPC_IMM_24_22_MASK		GENMASK(23, 22)
+#define ENCXOPC_IMM_13_8_WIDTH		(5)
+#define ENCXOPC_IMM_13_8_MASK		GENMASK(12, 8)
+#define ENCXOPC_XIMM_23_9_WIDTH		(14)
+#define ENCXOPC_XIMM_23_9_MASK		GENMASK(22, 9)
+
+#endif  /* __TACHYUM_ASM_INSN_H */

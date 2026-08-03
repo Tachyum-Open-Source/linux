@@ -114,6 +114,7 @@ static int arch__associate_ins_ops(struct arch* arch, const char *name, struct i
 #include "arch/riscv64/annotate/instructions.c"
 #include "arch/s390/annotate/instructions.c"
 #include "arch/sparc/annotate/instructions.c"
+#include "arch/tachyum/annotate/instructions.c"
 
 static struct arch architectures[] = {
 	{
@@ -183,6 +184,15 @@ static struct arch architectures[] = {
 	{
 		.name = "loongarch",
 		.init = loongarch__annotate_init,
+		.objdump = {
+			.comment_char = '#',
+		},
+	},
+	{
+		.name = "tachyum",
+		.init = tachyum__annotate_init,
+		.instructions = tachyum__instructions,
+		.nr_instructions = ARRAY_SIZE(tachyum__instructions),
 		.objdump = {
 			.comment_char = '#',
 		},

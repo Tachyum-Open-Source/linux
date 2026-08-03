@@ -56,7 +56,14 @@ static unsigned long kunit_test_timeout(void)
 	 * If tests timeout due to exceeding sysctl_hung_task_timeout_secs,
 	 * the task will be killed and an oops generated.
 	 */
+#ifdef CONFIG_TACHYUM
+	/* Tachyum runs KUnit under a slow functional simulator, where the
+	 * upstream 5 min budget spuriously trips sysctl_hung_task_timeout_secs.
+	 */
+	return 600 * msecs_to_jiffies(MSEC_PER_SEC); /* 10 min */
+#else
 	return 300 * msecs_to_jiffies(MSEC_PER_SEC); /* 5 min */
+#endif
 }
 
 void kunit_try_catch_run(struct kunit_try_catch *try_catch, void *context)

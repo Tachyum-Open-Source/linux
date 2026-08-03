@@ -753,6 +753,11 @@ int setup_arg_pages(struct linux_binprm *bprm,
 	stack_top = arch_align_stack(stack_top);
 	stack_top = PAGE_ALIGN(stack_top);
 
+#if defined(CONFIG_TACHYUM)
+	current->thread.stack_top = stack_top;
+	current->thread.max_stack_size = bprm->rlim_stack.rlim_cur;
+#endif
+
 	if (unlikely(stack_top < mmap_min_addr) ||
 	    unlikely(vma->vm_end - vma->vm_start >= stack_top - mmap_min_addr))
 		return -ENOMEM;

@@ -448,6 +448,13 @@ static int xilinx_spi_probe(struct platform_device *pdev)
 	host->num_chipselect = num_cs;
 	host->dev.of_node = pdev->dev.of_node;
 
+#if defined(__tachyum__)
+	// TODO: remove before upstream
+	// It disables using DMA API in spi_mmc,
+	// previous kernel 5.x .dtb workaround does not work in kernel 6.x
+	pdev->dev.dma_mask = NULL;
+#endif
+
 	/*
 	 * Detect endianess on the IP via loop bit in CR. Detection
 	 * must be done before reset is sent because incorrect reset

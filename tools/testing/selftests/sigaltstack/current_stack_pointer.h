@@ -2,7 +2,7 @@
 
 #if __alpha__
 register unsigned long sp asm("$30");
-#elif __arm__ || __aarch64__ || __csky__ || __m68k__ || __mips__ || __riscv
+#elif __arm__ || __aarch64__ || __csky__ || __m68k__ || __mips__ || __riscv || __tachyum__
 register unsigned long sp asm("sp");
 #elif __i386__
 register unsigned long sp asm("esp");

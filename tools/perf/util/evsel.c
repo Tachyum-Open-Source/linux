@@ -2159,11 +2159,13 @@ bool evsel__detect_missing_features(struct evsel *evsel)
 		perf_missing_features.weight_struct = true;
 		pr_debug2("switching off weight struct support\n");
 		return true;
+#ifndef __tachyum__
 	} else if (!perf_missing_features.code_page_size &&
 	    (evsel->core.attr.sample_type & PERF_SAMPLE_CODE_PAGE_SIZE)) {
 		perf_missing_features.code_page_size = true;
 		pr_debug2_peo("Kernel has no PERF_SAMPLE_CODE_PAGE_SIZE support, bailing out\n");
 		return false;
+#endif
 	} else if (!perf_missing_features.data_page_size &&
 	    (evsel->core.attr.sample_type & PERF_SAMPLE_DATA_PAGE_SIZE)) {
 		perf_missing_features.data_page_size = true;
@@ -2249,6 +2251,18 @@ bool evsel__detect_missing_features(struct evsel *evsel)
 		perf_missing_features.group_read = true;
 		pr_debug2_peo("switching off group read\n");
 		return true;
+#ifdef __tachyum__
+	} else if (!perf_missing_features.code_page_size &&
+	    (evsel->core.attr.sample_type & PERF_SAMPLE_CODE_PAGE_SIZE)) {
+		/*
+		 * Tachyum's ipu_fetch PMU supports CODE_PAGE_SIZE (the value is
+		 * filled from a hardware register), so unlike DATA_PAGE_SIZE it
+		 * must not be switched off up front - probe it last instead.
+		 */
+		perf_missing_features.code_page_size = true;
+		pr_debug2_peo("Kernel has no PERF_SAMPLE_CODE_PAGE_SIZE support, bailing out\n");
+		return false;
+#endif
 	} else {
 		return false;
 	}

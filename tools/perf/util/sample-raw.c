@@ -18,6 +18,8 @@ void evlist__init_trace_event_sample_raw(struct evlist *evlist)
 
 	if (arch_pf && !strcmp("s390", arch_pf))
 		evlist->trace_event_sample_raw = evlist__s390_sample_raw;
+	else if (arch_pf && !strcmp("tachyum", arch_pf))
+		evlist->trace_event_sample_raw = evlist__tachyum_sample_raw;
 	else if (arch_pf && !strcmp("x86", arch_pf) &&
 		 cpuid && strstarts(cpuid, "AuthenticAMD") &&
 		 evlist__has_amd_ibs(evlist)) {

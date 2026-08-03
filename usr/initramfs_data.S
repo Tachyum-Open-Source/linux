@@ -22,6 +22,17 @@
   in the ELF header, as required by certain architectures.
 */
 
+#if defined(CONFIG_TACHYUM_INSPECT_MD5_ROOTFS_CHECK)
+.data
+.align 3
+.global cpio_hash
+cpio_hash:
+#include "cpio_hash"
+.global incdata_hash
+incdata_hash:
+#include "incdata_hash"
+#endif
+
 .section .init.ramfs,"a"
 __irf_start:
 .incbin "usr/initramfs_inc_data"

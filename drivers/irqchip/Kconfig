@@ -604,6 +604,14 @@ config STARFIVE_JH8100_INTC
 
 	  If you don't know what to do here, say Y.
 
+config TACHYUM_TIC
+	bool "Tachyum Interrupt Controller"
+	depends on TACHYUM
+	help
+	  This enables support for the Tachyum Interrupt Controller (TIC).
+
+	  If you don't know what to do here, say Y.
+
 config EXYNOS_IRQ_COMBINER
 	bool "Samsung Exynos IRQ combiner support" if COMPILE_TEST
 	depends on (ARCH_EXYNOS && ARM) || COMPILE_TEST

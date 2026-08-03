@@ -1,0 +1,18 @@
+[
+  {
+    "EventCode": "0x8801",
+    "EventName": "core.time",
+    "BriefDescription": "Time in microseconds",
+    "PublicDescription": "Time running using ref clock. It is really the timer clocking (same source). This performance counter meets the requirements for the Linux timer clock as the source clock for all sockets will be common and then internally, the ref clock will be generated as a fixed frequency."
+  }, {
+    "EventCode": "0x8802",
+    "EventName": "core.ticks",
+    "BriefDescription": "CPU ticks",
+    "PublicDescription": "Time running using core clock, whenever the core is not halted. It is needed to measure cycles for precise counting."
+  }, {
+    "EventCode": "0x8803",
+    "EventName": "core.retired",
+    "BriefDescription": "Retired instructions",
+    "PublicDescription": "This counter counts the number of instructions that have been retired (excludes NOP instructions)."
+  }
+]

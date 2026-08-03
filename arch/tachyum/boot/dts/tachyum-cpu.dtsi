@@ -1,0 +1,34 @@
+		JOIN(cpu,CPU): JOIN(cpu@,CPU) {
+			device_type = "cpu";
+			reg = <JOIN(0x0,CPU)>;
+			status = "okay";
+			compatible = "tachyum";
+			tachyum,isa = "tachyum";
+			mmu-type = "tachyum,va57";
+			clock-frequency = <FREQUENCY>;
+			d-cache-block-size = <TACHYUMDTS_DCACHE_BLOCK_SIZE>;
+			d-cache-sets = <TACHYUMDTS_DCACHE_SETS>;
+			d-cache-size = <TACHYUMDTS_DCACHE_SIZE>;
+			i-cache-block-size = <TACHYUMDTS_ICACHE_BLOCK_SIZE>;
+			i-cache-sets = <TACHYUMDTS_ICACHE_SETS>;
+			i-cache-size = <TACHYUMDTS_ICACHE_SIZE>;
+			next-level-cache = <&JOIN(L2_CACHE_,CPU)>;
+
+			JOIN(L2_CACHE_,CPU): JOIN(l2-cache-,CPU) {
+				cache-level = <0x02>;
+				cache-block-size = <TACHYUMDTS_L2CACHE_BLOCK_SIZE>;
+				cache-sets = <TACHYUMDTS_L2CACHE_SETS>;
+				cache-size = <TACHYUMDTS_L2CACHE_SIZE>;
+				cache-unified;
+				compatible = "cache";
+			};
+
+#ifdef TACHYUMDTS_HAS_TIC
+			JOIN(JOIN(cpu,CPU),_intr): interrupt-controller {
+				#interrupt-cells = <0x01>;
+				interrupt-controller;
+				compatible = "tachyum,cpu-intc";
+			};
+		};
+#endif
+#undef CPU

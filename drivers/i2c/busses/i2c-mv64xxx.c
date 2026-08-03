@@ -867,11 +867,16 @@ mv64xxx_of_config(struct mv64xxx_i2c_data *drv_data,
 	 * need to know tclk in order to calculate bus clock
 	 * factors.
 	 */
+#if defined(__tachyum__)
+	/* TODO: remove before upstream. Ugly workaround, no CLK manager for now */
+	tclk = 50000000;
+#else
 	if (!drv_data->clk) {
 		rc = -ENODEV;
 		goto out;
 	}
 	tclk = clk_get_rate(drv_data->clk);
+#endif
 
 	if (of_property_read_u32(np, "clock-frequency", &bus_freq))
 		bus_freq = I2C_MAX_STANDARD_MODE_FREQ; /* 100kHz by default */

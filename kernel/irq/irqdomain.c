@@ -1225,6 +1225,14 @@ int irq_domain_alloc_descs(int virq, unsigned int cnt, irq_hw_number_t hwirq,
 		virq = __irq_alloc_descs(virq, virq, cnt, node, THIS_MODULE,
 					 affinity);
 	} else {
+#if defined(CONFIG_TACHYUM)
+		/*
+		 * TODO: FIXME:
+		 * RISCV returns the dividend if the divisor is 0
+		 */
+		if (nr_irqs == 0)
+			nr_irqs = hwirq + 1;
+#endif
 		hint = hwirq % nr_irqs;
 		if (hint == 0)
 			hint++;

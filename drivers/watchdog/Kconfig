@@ -2159,6 +2159,19 @@ config WATCHDOG_SUN4V
 	  To compile this driver as a module, choose M here. The module will
 	  be called sun4v_wdt.
 
+# Tachyum / Prodigy Architecture
+config TACHYUM_WATCHDOG
+	tristate "Tachyum Watchdog support"
+	depends on TACHYUM
+	select WATCHDOG_CORE
+	help
+	  Say Y here to support the Tachyum watchdog. The driver registers its
+	  pretimeout NMI handler with the arch NMI dispatch at probe time (via
+	  tachyum_set_wdt_handler()), so it can also be built as a module.
+
+	  To compile this driver as a module, choose M here: the module will be
+	  called tachyum_wdt.
+
 # XTENSA Architecture
 
 # Xen Architecture

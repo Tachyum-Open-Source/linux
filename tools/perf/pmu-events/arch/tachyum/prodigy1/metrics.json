@@ -1,0 +1,27 @@
+[
+  {
+    "BriefDescription": "rate of mispredicted branches",
+    "MetricExpr": "(be.retired.br.mispred+be.retired.ibr.mispred) / (be.retired.br+be.retired.ibr)",
+    "MetricGroup": "branchpred",
+    "MetricName": "rate.mispredicted",
+    "ScaleUnit": "100%"
+  }, {
+    "BriefDescription": "rate of mispredicted conditional branches",
+    "MetricExpr": "be.retired.cbr.mispred / be.retired.cbr",
+    "MetricGroup": "branchpred",
+    "MetricName": "rate.conditional.mispredicted",
+    "ScaleUnit": "100%"
+  }, {
+    "BriefDescription": "rate of data cache load misses",
+    "MetricExpr": "dcache.load_miss / dcache.load",
+    "MetricGroup": "cache",
+    "MetricName": "rate.dcache.miss",
+    "ScaleUnit": "100%"
+  }, {
+    "BriefDescription": "rate of data cache access misses",
+    "MetricExpr": "dcache.access_miss / dcache.access",
+    "MetricGroup": "cache",
+    "MetricName": "rate.dcache.access",
+    "ScaleUnit": "100%"
+  }
+]

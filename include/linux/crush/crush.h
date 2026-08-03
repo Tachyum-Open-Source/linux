@@ -338,7 +338,8 @@ static inline int crush_calc_tree_node(int i)
  * immutable within the mapper and removes the requirement for a CRUSH
  * map lock.
  */
-struct crush_work_bucket {
+/* TODO: quick fix, requires better approach */
+struct __attribute__ ((aligned (4), __packed__)) crush_work_bucket {
 	__u32 perm_x; /* @x for which *perm is defined */
 	__u32 perm_n; /* num elements of *perm that are permuted/defined */
 	__u32 *perm;  /* Permutation of the bucket's items */
